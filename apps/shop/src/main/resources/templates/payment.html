@@ -1,0 +1,59 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <div th:replace="/fragments/header :: header"/>
+</head>
+
+<body>
+
+<div th:replace="/fragments/header :: navbar"/>
+
+<div class="container">
+
+    <h1 class="jumbotron">Payment</h1>
+
+    <div class="alert alert-danger" th:if="${errors}">
+        <p th:each="error : ${errors}" th:text="${error}"></p>
+    </div>
+
+    <div class="row">
+        <div class="col-xs-12 col-sm-8 col-md-6 col-sm-offset-2 col-md-offset-3">
+            <form th:action="@{/shoppingCart/checkout}" method="post" autocomplete="off">
+
+                <h2 th:inline="text">Total: [[${total}]]</h2>
+
+                <div class="form-group">
+                    <label for="cardName">Name on card</label>
+                    <input type="text" id="cardName" name="cardName" th:value="${cardName}"
+                           class="form-control input-lg" required="required"/>
+                </div>
+
+                <div class="form-group">
+                    <label for="cardNumber">Card number</label>
+                    <input type="text" id="cardNumber" name="cardNumber" class="form-control input-lg"
+                           placeholder="1234 5678 9012 3456" required="required"/>
+                </div>
+
+                <div class="form-group">
+                    <label for="expiry">Expiry date (MM/YY)</label>
+                    <input type="text" id="expiry" name="expiry" th:value="${expiry}"
+                           class="form-control input-lg" placeholder="MM/YY" required="required"/>
+                </div>
+
+                <div class="form-group">
+                    <label for="cvv">CVV</label>
+                    <input type="text" id="cvv" name="cvv" class="form-control input-lg" required="required"/>
+                </div>
+
+                <button type="submit" class="btn btn-danger btn-lg">Pay now</button>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<div th:replace="/fragments/footer :: footer"/>
+
+</body>
+</html>

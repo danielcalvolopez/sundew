@@ -1,0 +1,19 @@
+server {
+    listen 8080;
+    root /usr/share/nginx/html;
+
+    location = /qa-config.json {
+        default_type application/json;
+        add_header Cache-Control "no-store";
+        return 200 '{"bug":"${QA_BUG}"}';
+    }
+
+    location /api/ {
+        proxy_pass http://conduit-api:8000;
+        proxy_set_header Host $host;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}

@@ -1,0 +1,48 @@
+[project]
+name = "sundew-qa"
+version = "0.1.0"
+description = "Sundew: An agent that catches the bugs you planted and the ones you didn't."
+authors = [
+    { name = "Daniel Calvo", email = "114417923+danielcalvolopez@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.20.1",
+    "anthropic>=2.9.0",
+    "boto3>=1.44.4",
+    "fastapi>=0.163.1",
+    "httpx>=0.28.1",
+    "playwright>=1.65.2",
+    "psycopg[binary]>=3.3.9",
+    "pydantic>=2.14.3",
+    "pyyaml>=6.0.3",
+    "uvicorn>=0.54.0",
+]
+
+[project.scripts]
+sundew = "qa.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.29,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.5",
+]
+
+[tool.uv.build-backend]
+module-name = "qa"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "db: needs the compose Postgres (and ElasticMQ where noted)",
+    "docker: needs a running Docker daemon",
+]
+addopts = "-m 'not db and not docker'"
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["apps"]

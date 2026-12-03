@@ -1,0 +1,1236 @@
+{
+  "run_id": "023504a3-5b8c-4d31-b00b-9a13af02fc4a",
+  "pass_id": "local-20261125-092351-v1-haiku",
+  "source": "local",
+  "app": "conduit",
+  "agent_name": "v1-haiku",
+  "viewport": "desktop",
+  "flows": [
+    "Sign up as a new user with a unique email address, log out, then log back in with the same details.",
+    "Log in as demo@conduit-qa.io with password Demo-pass-123. Write and publish a new article with a title, a body and two tags, then go to your profile.",
+    "Log in as demo@conduit-qa.io with password Demo-pass-123. Read an article written by author, favourite it, and leave a comment on it.",
+    "Log in as demo@conduit-qa.io with password Demo-pass-123. Change the title of one of your own articles, reload the page, then delete that article."
+  ],
+  "bug": {
+    "id": "relogin-fails-after-signup",
+    "category": "logic",
+    "difficulty": "main_path",
+    "location": "backend/apps/accounts/api.py account_registration",
+    "trigger": "Sign up as a new user, log out, then log in with the same email and password.",
+    "symptom": "Logging back in with the sign-up email and password fails as invalid credentials, although sign-up succeeded (the account's password was set to the username)."
+  },
+  "end_reason": "finished",
+  "cost_usd": "0.018463",
+  "tokens_in": 970431,
+  "tokens_out": 4617,
+  "duration_s": 86.834979,
+  "steps": [
+    {
+      "idx": 0,
+      "started_ms": 1422,
+      "duration_ms": 2206,
+      "action": {
+        "tools": [
+          {
+            "name": "navigate",
+            "input": {
+              "url": "http://conduit:8080/#/register"
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/register\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e9]:\n          - link \"Sign in\" [ref=e10] [cursor=pointer]:\n            - /url: \"#/login\"\n        - listitem [ref=e11]:\n          - link \"Sign up\" [ref=e12] [cursor=pointer]:\n            - /url: \"#/register\"\n  - generic [ref=e105]:\n    - heading \"Sign up\" [level=1] [ref=e106]\n    - paragraph [ref=e107]:\n      - link \"login\" [ref=e108] [cursor=pointer]:\n        - /url: \"#/login\"\n        - text: Have an account?\n    - list\n    - form \"Registration form\" [ref=e109]:\n      - group [ref=e110]:\n        - textbox \"Username\" [ref=e111]:\n          - /placeholder: Your Name\n      - group [ref=e112]:\n        - textbox \"Email\" [ref=e113]\n      - group [ref=e114]:\n        - textbox \"Password\" [ref=e115]\n      - button \"Sign up\" [disabled] [ref=e116]\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "1adc618a5cb9d42f.webp"
+    },
+    {
+      "idx": 1,
+      "started_ms": 3648,
+      "duration_ms": 4156,
+      "action": {
+        "tools": [
+          {
+            "name": "type",
+            "input": {
+              "ref": "e111",
+              "text": "qatester7731"
+            }
+          },
+          {
+            "name": "type",
+            "input": {
+              "ref": "e113",
+              "text": "qatester7731@example.com"
+            }
+          },
+          {
+            "name": "type",
+            "input": {
+              "ref": "e115",
+              "text": "QaPass-7731!"
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/register\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e9]:\n          - link \"Sign in\" [ref=e10] [cursor=pointer]:\n            - /url: \"#/login\"\n        - listitem [ref=e11]:\n          - link \"Sign up\" [ref=e12] [cursor=pointer]:\n            - /url: \"#/register\"\n  - generic [ref=e105]:\n    - heading \"Sign up\" [level=1] [ref=e106]\n    - paragraph [ref=e107]:\n      - link \"login\" [ref=e108] [cursor=pointer]:\n        - /url: \"#/login\"\n        - text: Have an account?\n    - list\n    - form \"Registration form\" [ref=e109]:\n      - group [ref=e110]:\n        - textbox \"Username\" [active] [ref=e111]:\n          - /placeholder: Your Name\n          - text: qatester7731\n      - group [ref=e112]:\n        - textbox \"Email\" [ref=e113]\n      - group [ref=e114]:\n        - textbox \"Password\" [ref=e115]\n      - button \"Sign up\" [disabled] [ref=e116]\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          },
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/register\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e9]:\n          - link \"Sign in\" [ref=e10] [cursor=pointer]:\n            - /url: \"#/login\"\n        - listitem [ref=e11]:\n          - link \"Sign up\" [ref=e12] [cursor=pointer]:\n            - /url: \"#/register\"\n  - generic [ref=e105]:\n    - heading \"Sign up\" [level=1] [ref=e106]\n    - paragraph [ref=e107]:\n      - link \"login\" [ref=e108] [cursor=pointer]:\n        - /url: \"#/login\"\n        - text: Have an account?\n    - list\n    - form \"Registration form\" [ref=e109]:\n      - group [ref=e110]:\n        - textbox \"Username\" [ref=e111]:\n          - /placeholder: Your Name\n          - text: qatester7731\n      - group [ref=e112]:\n        - textbox \"Email\" [active] [ref=e113]: qatester7731@example.com\n      - group [ref=e114]:\n        - textbox \"Password\" [ref=e115]\n      - button \"Sign up\" [disabled] [ref=e116]\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          },
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/register\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e9]:\n          - link \"Sign in\" [ref=e10] [cursor=pointer]:\n            - /url: \"#/login\"\n        - listitem [ref=e11]:\n          - link \"Sign up\" [ref=e12] [cursor=pointer]:\n            - /url: \"#/register\"\n  - generic [ref=e105]:\n    - heading \"Sign up\" [level=1] [ref=e106]\n    - paragraph [ref=e107]:\n      - link \"login\" [ref=e108] [cursor=pointer]:\n        - /url: \"#/login\"\n        - text: Have an account?\n    - list\n    - form \"Registration form\" [ref=e109]:\n      - group [ref=e110]:\n        - textbox \"Username\" [ref=e111]:\n          - /placeholder: Your Name\n          - text: qatester7731\n      - group [ref=e112]:\n        - textbox \"Email\" [ref=e113]: qatester7731@example.com\n      - group [ref=e114]:\n        - textbox \"Password\" [active] [ref=e115]: QaPass-7731!\n      - button \"Sign up\" [ref=e116] [cursor=pointer]\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "0439dbf1c53c3e7a.webp"
+    },
+    {
+      "idx": 2,
+      "started_ms": 7810,
+      "duration_ms": 2100,
+      "action": {
+        "tools": [
+          {
+            "name": "click",
+            "input": {
+              "ref": "e116"
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e117]:\n          - link \"New Post\" [ref=e118] [cursor=pointer]:\n            - /url: \"#/article/create\"\n            - generic [ref=e119]: \uf12c\n            - text: New Post\n        - listitem [ref=e120]:\n          - link \"Settings\" [ref=e121] [cursor=pointer]:\n            - /url: \"#/settings\"\n            - generic [ref=e122]: \uf13d\n            - text: Settings\n        - listitem [ref=e123]:\n          - link \"qatester7731\" [ref=e124] [cursor=pointer]:\n            - /url: \"#/profile/qatester7731\"\n  - generic [ref=e125]:\n    - generic [ref=e127]:\n      - heading \"conduit\" [level=1] [ref=e128]\n      - paragraph [ref=e129]: A place to share your knowledge.\n    - generic [ref=e131]:\n      - generic [ref=e132]:\n        - list [ref=e134]:\n          - listitem [ref=e135]:\n            - link \"global-feed\" [ref=e136]:\n              - /url: \"#/\"\n              - text: Global Feed\n          - listitem [ref=e137]:\n            - link \"my-feed\" [ref=e138] [cursor=pointer]:\n              - /url: \"#/my-feeds\"\n              - text: Your Feed\n        - generic [ref=e139]:\n          - generic [ref=e140]:\n            - link \"profile\" [ref=e141] [cursor=pointer]:\n              - /url: \"#/profile/author\"\n              - img \"author\" [ref=e142]\n            - generic [ref=e143]:\n              - link \"profile\" [ref=e144] [cursor=pointer]:\n                - /url: \"#/profile/author\"\n                - text: author\n              - generic [ref=e145]: Wed Nov 25 2026\n            - button \"Favorite article\" [ref=e146] [cursor=pointer]:\n              - generic [ref=e147]: \uf141\n              - text: \"0\"\n          - link \"article\" [ref=e148] [cursor=pointer]:\n            - /url: \"#/article/small-pull-requests\"\n            - heading \"Small pull requests\" [level=1] [ref=e149]\n            - paragraph [ref=e150]: Ship less, more often\n            - text: Read more...\n            - list [ref=e151]:\n              - listitem [ref=e152]: craft\n        - generic [ref=e153]:\n          - generic [ref=e154]:\n            - link \"profile\" [ref=e155] [cursor=pointer]:\n              - /url: \"#/profile/author\"\n              - img \"author\" [ref=e156]\n            - generic [ref=e157]:\n              - link \"profile\" [ref=e158] [cursor=pointer]:\n                - /url: \"#/profile/author\"\n                - text: author\n              - generic [ref=e159]: Wed Nov 25 2026\n            - button \"Favorite article\" [ref=e160] [cursor=pointer]:\n              - generic [ref=e161]: \uf141\n              - text: \"0\"\n          - link \"article\" [ref=e162] [cursor=pointer]:\n            - /url: \"#/article/writing-tests-that-matter\"\n            - heading \"Writing tests that matter\" [level=1] [ref=e163]\n            - paragraph [ref=e164]: Tests as specs\n            - text: Read more...\n            - list [ref=e165]:\n              - listitem [ref=e166]: craft\n              - listitem [ref=e167]: testing\n        - generic [ref=e168]:\n          - generic [ref=e169]:\n            - link \"profile\" [ref=e170] [cursor=pointer]:\n              - /url: \"#/profile/author\"\n              - img \"author\" [ref=e171]\n            - generic [ref=e172]:\n              - link \"profile\" [ref=e173] [cursor=pointer]:\n                - /url: \"#/profile/author\"\n                - text: author\n              - generic [ref=e174]: Wed Nov 25 2026\n            - button \"Favorite article\" [ref=e175] [cursor=pointer]:\n              - generic [ref=e176]: \uf141\n              - text: \"0\"\n          - link \"article\" [ref=e177] [cursor=pointer]:\n            - /url: \"#/article/how-to-train-your-dragon\"\n            - heading \"How to train your dragon\" [level=1] [ref=e178]\n            - paragraph [ref=e179]: Ever wonder how?\n            - text: Read more...\n            - list [ref=e180]:\n              - listitem [ref=e181]: dragons\n              - listitem [ref=e182]: training\n        - generic [ref=e183]:\n          - generic [ref=e184]:\n            - link \"profile\" [ref=e185] [cursor=pointer]:\n              - /url: \"#/profile/demo\"\n              - img \"demo\" [ref=e186]\n            - generic [ref=e187]:\n              - link \"profile\" [ref=e188] [cursor=pointer]:\n                - /url: \"#/profile/demo\"\n                - text: demo\n              - generic [ref=e189]: Wed Nov 25 2026\n            - button \"Favorite article\" [ref=e190] [cursor=pointer]:\n              - generic [ref=e191]: \uf141\n              - text: \"0\"\n          - link \"article\" [ref=e192] [cursor=pointer]:\n            - /url: \"#/article/my-first-post\"\n            - heading \"My first post\" [level=1] [ref=e193]\n            - paragraph [ref=e194]: Hello from demo\n            - text: Read more...\n            - list [ref=e195]:\n              - listitem [ref=e196]: intro\n        - list [ref=e197]:\n          - listitem:\n            - link \"Go to page 1\" [ref=e198]:\n              - /url: \"javascript:\"\n              - text: \"1\"\n      - generic [ref=e200]:\n        - paragraph [ref=e201]: Popular Tags\n        - generic [ref=e202]:\n          - link \"intro\" [ref=e203] [cursor=pointer]:\n            - /url: \"#/tag/intro\"\n          - link \"dragons\" [ref=e204] [cursor=pointer]:\n            - /url: \"#/tag/dragons\"\n          - link \"training\" [ref=e205] [cursor=pointer]:\n            - /url: \"#/tag/training\"\n          - link \"testing\" [ref=e206] [cursor=pointer]:\n            - /url: \"#/tag/testing\"\n          - link \"craft\" [ref=e207] [cursor=pointer]:\n            - /url: \"#/tag/craft\"\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "bd8b7e6505fbee54.webp"
+    },
+    {
+      "idx": 3,
+      "started_ms": 9917,
+      "duration_ms": 2007,
+      "action": {
+        "tools": [
+          {
+            "name": "navigate",
+            "input": {
+              "url": "http://conduit:8080/#/settings"
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [
+          "Sign-up worked. Now I'll log out via Settings."
+        ],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/settings\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e117]:\n          - link \"New Post\" [ref=e118] [cursor=pointer]:\n            - /url: \"#/article/create\"\n            - generic [ref=e119]: \uf12c\n            - text: New Post\n        - listitem [ref=e120]:\n          - link \"Settings\" [ref=e121] [cursor=pointer]:\n            - /url: \"#/settings\"\n            - generic [ref=e122]: \uf13d\n            - text: Settings\n        - listitem [ref=e123]:\n          - link \"qatester7731\" [ref=e124] [cursor=pointer]:\n            - /url: \"#/profile/qatester7731\"\n  - generic [ref=e211]:\n    - heading \"Your Settings\" [level=1] [ref=e212]\n    - list\n    - group [ref=e214]:\n      - group [ref=e215]:\n        - textbox \"Avatar picture url\" [ref=e216]:\n          - /placeholder: URL of profile picture\n      - group [ref=e217]:\n        - textbox \"Username\" [ref=e218]:\n          - /placeholder: Your name\n          - text: qatester7731\n      - group [ref=e219]:\n        - textbox \"Bio\" [ref=e220]:\n          - /placeholder: Short bio about you\n      - group [ref=e221]:\n        - textbox \"Email\" [ref=e222]: qatester7731@example.com\n      - group [ref=e223]:\n        - textbox \"New password\" [ref=e224]\n      - button \"Update Settings\" [disabled] [ref=e225]\n    - separator [ref=e226]\n    - button \"Logout\" [ref=e227] [cursor=pointer]: Or click here to logout.\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "5a0e811197810394.webp"
+    },
+    {
+      "idx": 4,
+      "started_ms": 11930,
+      "duration_ms": 2459,
+      "action": {
+        "tools": [
+          {
+            "name": "click",
+            "input": {
+              "ref": "e227"
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e228]:\n          - link \"Sign in\" [ref=e229] [cursor=pointer]:\n            - /url: \"#/login\"\n        - listitem [ref=e230]:\n          - link \"Sign up\" [ref=e231] [cursor=pointer]:\n            - /url: \"#/register\"\n  - generic [ref=e232]:\n    - generic [ref=e234]:\n      - heading \"conduit\" [level=1] [ref=e235]\n      - paragraph [ref=e236]: A place to share your knowledge.\n    - generic [ref=e238]:\n      - generic [ref=e239]:\n        - list [ref=e243]:\n          - listitem [ref=e244]:\n            - link \"global-feed\" [ref=e245]:\n              - /url: \"#/\"\n              - text: Global Feed\n        - generic [ref=e246]:\n          - generic [ref=e247]:\n            - link \"profile\" [ref=e248] [cursor=pointer]:\n              - /url: \"#/profile/author\"\n              - img \"author\" [ref=e249]\n            - generic [ref=e250]:\n              - link \"profile\" [ref=e251] [cursor=pointer]:\n                - /url: \"#/profile/author\"\n                - text: author\n              - generic [ref=e252]: Wed Nov 25 2026\n            - button \"Favorite article\" [ref=e253] [cursor=pointer]:\n              - generic [ref=e254]: \uf141\n              - text: \"0\"\n          - link \"article\" [ref=e255] [cursor=pointer]:\n            - /url: \"#/article/small-pull-requests\"\n            - heading \"Small pull requests\" [level=1] [ref=e256]\n            - paragraph [ref=e257]: Ship less, more often\n            - text: Read more...\n            - list [ref=e258]:\n              - listitem [ref=e259]: craft\n        - generic [ref=e260]:\n          - generic [ref=e261]:\n            - link \"profile\" [ref=e262] [cursor=pointer]:\n              - /url: \"#/profile/author\"\n              - img \"author\" [ref=e263]\n            - generic [ref=e264]:\n              - link \"profile\" [ref=e265] [cursor=pointer]:\n                - /url: \"#/profile/author\"\n                - text: author\n              - generic [ref=e266]: Wed Nov 25 2026\n            - button \"Favorite article\" [ref=e267] [cursor=pointer]:\n              - generic [ref=e268]: \uf141\n              - text: \"0\"\n          - link \"article\" [ref=e269] [cursor=pointer]:\n            - /url: \"#/article/writing-tests-that-matter\"\n            - heading \"Writing tests that matter\" [level=1] [ref=e270]\n            - paragraph [ref=e271]: Tests as specs\n            - text: Read more...\n            - list [ref=e272]:\n              - listitem [ref=e273]: craft\n              - listitem [ref=e274]: testing\n        - generic [ref=e275]:\n          - generic [ref=e276]:\n            - link \"profile\" [ref=e277] [cursor=pointer]:\n              - /url: \"#/profile/author\"\n              - img \"author\" [ref=e278]\n            - generic [ref=e279]:\n              - link \"profile\" [ref=e280] [cursor=pointer]:\n                - /url: \"#/profile/author\"\n                - text: author\n              - generic [ref=e281]: Wed Nov 25 2026\n            - button \"Favorite article\" [ref=e282] [cursor=pointer]:\n              - generic [ref=e283]: \uf141\n              - text: \"0\"\n          - link \"article\" [ref=e284] [cursor=pointer]:\n            - /url: \"#/article/how-to-train-your-dragon\"\n            - heading \"How to train your dragon\" [level=1] [ref=e285]\n            - paragraph [ref=e286]: Ever wonder how?\n            - text: Read more...\n            - list [ref=e287]:\n              - listitem [ref=e288]: dragons\n              - listitem [ref=e289]: training\n        - generic [ref=e290]:\n          - generic [ref=e291]:\n            - link \"profile\" [ref=e292] [cursor=pointer]:\n              - /url: \"#/profile/demo\"\n              - img \"demo\" [ref=e293]\n            - generic [ref=e294]:\n              - link \"profile\" [ref=e295] [cursor=pointer]:\n                - /url: \"#/profile/demo\"\n                - text: demo\n              - generic [ref=e296]: Wed Nov 25 2026\n            - button \"Favorite article\" [ref=e297] [cursor=pointer]:\n              - generic [ref=e298]: \uf141\n              - text: \"0\"\n          - link \"article\" [ref=e299] [cursor=pointer]:\n            - /url: \"#/article/my-first-post\"\n            - heading \"My first post\" [level=1] [ref=e300]\n            - paragraph [ref=e301]: Hello from demo\n            - text: Read more...\n            - list [ref=e302]:\n              - listitem [ref=e303]: intro\n        - list [ref=e304]:\n          - listitem:\n            - link \"Go to page 1\" [ref=e305]:\n              - /url: \"javascript:\"\n              - text: \"1\"\n      - generic [ref=e241]:\n        - paragraph [ref=e306]: Popular Tags\n        - generic [ref=e307]:\n          - link \"intro\" [ref=e308] [cursor=pointer]:\n            - /url: \"#/tag/intro\"\n          - link \"dragons\" [ref=e309] [cursor=pointer]:\n            - /url: \"#/tag/dragons\"\n          - link \"training\" [ref=e310] [cursor=pointer]:\n            - /url: \"#/tag/training\"\n          - link \"testing\" [ref=e311] [cursor=pointer]:\n            - /url: \"#/tag/testing\"\n          - link \"craft\" [ref=e312] [cursor=pointer]:\n            - /url: \"#/tag/craft\"\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "a74e958de19fc4d5.webp"
+    },
+    {
+      "idx": 5,
+      "started_ms": 14394,
+      "duration_ms": 1952,
+      "action": {
+        "tools": [
+          {
+            "name": "navigate",
+            "input": {
+              "url": "http://conduit:8080/#/login"
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/login\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e228]:\n          - link \"Sign in\" [ref=e229] [cursor=pointer]:\n            - /url: \"#/login\"\n        - listitem [ref=e230]:\n          - link \"Sign up\" [ref=e231] [cursor=pointer]:\n            - /url: \"#/register\"\n  - generic [ref=e316]:\n    - heading \"Sign in\" [level=1] [ref=e317]\n    - paragraph [ref=e318]:\n      - link \"register\" [ref=e319] [cursor=pointer]:\n        - /url: \"#/register\"\n        - text: Need an account?\n    - list\n    - form \"Login form\" [ref=e320]:\n      - group [ref=e321]:\n        - textbox \"Email\" [ref=e322]\n      - group [ref=e323]:\n        - textbox \"Password\" [ref=e324]\n      - button \"Sign in\" [disabled] [ref=e325]\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "1df70e251291236d.webp"
+    },
+    {
+      "idx": 6,
+      "started_ms": 16351,
+      "duration_ms": 2584,
+      "action": {
+        "tools": [
+          {
+            "name": "type",
+            "input": {
+              "ref": "e322",
+              "text": "qatester7731@example.com"
+            }
+          },
+          {
+            "name": "type",
+            "input": {
+              "ref": "e324",
+              "text": "QaPass-7731!"
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/login\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e228]:\n          - link \"Sign in\" [ref=e229] [cursor=pointer]:\n            - /url: \"#/login\"\n        - listitem [ref=e230]:\n          - link \"Sign up\" [ref=e231] [cursor=pointer]:\n            - /url: \"#/register\"\n  - generic [ref=e316]:\n    - heading \"Sign in\" [level=1] [ref=e317]\n    - paragraph [ref=e318]:\n      - link \"register\" [ref=e319] [cursor=pointer]:\n        - /url: \"#/register\"\n        - text: Need an account?\n    - list\n    - form \"Login form\" [ref=e320]:\n      - group [ref=e321]:\n        - textbox \"Email\" [active] [ref=e322]: qatester7731@example.com\n      - group [ref=e323]:\n        - textbox \"Password\" [ref=e324]\n      - button \"Sign in\" [disabled] [ref=e325]\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          },
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/login\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e228]:\n          - link \"Sign in\" [ref=e229] [cursor=pointer]:\n            - /url: \"#/login\"\n        - listitem [ref=e230]:\n          - link \"Sign up\" [ref=e231] [cursor=pointer]:\n            - /url: \"#/register\"\n  - generic [ref=e316]:\n    - heading \"Sign in\" [level=1] [ref=e317]\n    - paragraph [ref=e318]:\n      - link \"register\" [ref=e319] [cursor=pointer]:\n        - /url: \"#/register\"\n        - text: Need an account?\n    - list\n    - form \"Login form\" [ref=e320]:\n      - group [ref=e321]:\n        - textbox \"Email\" [ref=e322]: qatester7731@example.com\n      - group [ref=e323]:\n        - textbox \"Password\" [active] [ref=e324]: QaPass-7731!\n      - button \"Sign in\" [ref=e325] [cursor=pointer]\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "3aaf18a9f8c6e5aa.webp"
+    },
+    {
+      "idx": 7,
+      "started_ms": 18942,
+      "duration_ms": 1991,
+      "action": {
+        "tools": [
+          {
+            "name": "click",
+            "input": {
+              "ref": "e325"
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/login\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e228]:\n          - link \"Sign in\" [ref=e229] [cursor=pointer]:\n            - /url: \"#/login\"\n        - listitem [ref=e230]:\n          - link \"Sign up\" [ref=e231] [cursor=pointer]:\n            - /url: \"#/register\"\n  - generic [ref=e316]:\n    - heading \"Sign in\" [level=1] [ref=e317]\n    - paragraph [ref=e318]:\n      - link \"register\" [ref=e319] [cursor=pointer]:\n        - /url: \"#/register\"\n        - text: Need an account?\n    - list [ref=e326]:\n      - listitem [ref=e327]: credentials invalid\n    - form \"Login form\" [ref=e320]:\n      - group [ref=e321]:\n        - textbox \"Email\" [ref=e322]: qatester7731@example.com\n      - group [ref=e323]:\n        - textbox \"Password\" [ref=e324]: QaPass-7731!\n      - button \"Sign in\" [active] [ref=e325] [cursor=pointer]\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "5682a96e56a97b18.webp"
+    },
+    {
+      "idx": 8,
+      "started_ms": 20937,
+      "duration_ms": 2787,
+      "action": {
+        "tools": [
+          {
+            "name": "click",
+            "input": {
+              "ref": "e325"
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [
+          "Login with the just-registered account returned \"credentials invalid\". I'll retry once to rule out a typo before treating it as a bug."
+        ],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/login\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e228]:\n          - link \"Sign in\" [ref=e229] [cursor=pointer]:\n            - /url: \"#/login\"\n        - listitem [ref=e230]:\n          - link \"Sign up\" [ref=e231] [cursor=pointer]:\n            - /url: \"#/register\"\n  - generic [ref=e316]:\n    - heading \"Sign in\" [level=1] [ref=e317]\n    - paragraph [ref=e318]:\n      - link \"register\" [ref=e319] [cursor=pointer]:\n        - /url: \"#/register\"\n        - text: Need an account?\n    - list [ref=e326]:\n      - listitem [ref=e328]: credentials invalid\n    - form \"Login form\" [ref=e320]:\n      - group [ref=e321]:\n        - textbox \"Email\" [ref=e322]: qatester7731@example.com\n      - group [ref=e323]:\n        - textbox \"Password\" [ref=e324]: QaPass-7731!\n      - button \"Sign in\" [active] [ref=e325] [cursor=pointer]\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "5682a96e56a97b18.webp"
+    },
+    {
+      "idx": 9,
+      "started_ms": 23730,
+      "duration_ms": 4016,
+      "action": {
+        "tools": [
+          {
+            "name": "report_finding",
+            "input": {
+              "url": "http://conduit:8080/#/login",
+              "flow": "1. Sign up, log out, log back in",
+              "title": "Newly registered user cannot log back in with same credentials",
+              "actual": "Sign-in is rejected with \"credentials invalid\" (reproduced twice) for the account just registered as qatester7731@example.com / QaPass-7731!.",
+              "category": "logic",
+              "evidence": "Login page list shows: listitem \"credentials invalid\" after clicking Sign in with the registered details.",
+              "expected": "After logging out, signing in with the email and password used at registration succeeds and shows the user as logged in.",
+              "severity": "critical",
+              "repro_steps": [
+                "Go to http://conduit:8080/#/register",
+                "Enter Username qatester7731, Email qatester7731@example.com, Password QaPass-7731!, click Sign up (lands logged in on home feed)",
+                "Go to Settings and click 'Or click here to logout.'",
+                "Go to #/login, enter Email qatester7731@example.com and Password QaPass-7731!, click Sign in",
+                "Observe 'credentials invalid' error; repeat once with same result"
+              ]
+            }
+          },
+          {
+            "name": "navigate",
+            "input": {
+              "url": "http://conduit:8080/#/login"
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"finding_index\": 0}"
+            ],
+            "is_error": false
+          },
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/login\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e228]:\n          - link \"Sign in\" [ref=e229] [cursor=pointer]:\n            - /url: \"#/login\"\n        - listitem [ref=e230]:\n          - link \"Sign up\" [ref=e231] [cursor=pointer]:\n            - /url: \"#/register\"\n  - generic [ref=e316]:\n    - heading \"Sign in\" [level=1] [ref=e317]\n    - paragraph [ref=e318]:\n      - link \"register\" [ref=e319] [cursor=pointer]:\n        - /url: \"#/register\"\n        - text: Need an account?\n    - list [ref=e326]:\n      - listitem [ref=e328]: credentials invalid\n    - form \"Login form\" [ref=e320]:\n      - group [ref=e321]:\n        - textbox \"Email\" [ref=e322]: qatester7731@example.com\n      - group [ref=e323]:\n        - textbox \"Password\" [ref=e324]: QaPass-7731!\n      - button \"Sign in\" [active] [ref=e325] [cursor=pointer]\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "5682a96e56a97b18.webp"
+    },
+    {
+      "idx": 10,
+      "started_ms": 27754,
+      "duration_ms": 3081,
+      "action": {
+        "tools": [
+          {
+            "name": "type",
+            "input": {
+              "ref": "e322",
+              "text": "demo@conduit-qa.io"
+            }
+          },
+          {
+            "name": "type",
+            "input": {
+              "ref": "e324",
+              "text": "Demo-pass-123"
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [
+          "Flow 1's re-login is broken, so I'm recording it and moving on. Flow 2: log in as demo."
+        ],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/login\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e228]:\n          - link \"Sign in\" [ref=e229] [cursor=pointer]:\n            - /url: \"#/login\"\n        - listitem [ref=e230]:\n          - link \"Sign up\" [ref=e231] [cursor=pointer]:\n            - /url: \"#/register\"\n  - generic [ref=e316]:\n    - heading \"Sign in\" [level=1] [ref=e317]\n    - paragraph [ref=e318]:\n      - link \"register\" [ref=e319] [cursor=pointer]:\n        - /url: \"#/register\"\n        - text: Need an account?\n    - list [ref=e326]:\n      - listitem [ref=e328]: credentials invalid\n    - form \"Login form\" [ref=e320]:\n      - group [ref=e321]:\n        - textbox \"Email\" [active] [ref=e322]: demo@conduit-qa.io\n      - group [ref=e323]:\n        - textbox \"Password\" [ref=e324]: QaPass-7731!\n      - button \"Sign in\" [ref=e325] [cursor=pointer]\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          },
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/login\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e228]:\n          - link \"Sign in\" [ref=e229] [cursor=pointer]:\n            - /url: \"#/login\"\n        - listitem [ref=e230]:\n          - link \"Sign up\" [ref=e231] [cursor=pointer]:\n            - /url: \"#/register\"\n  - generic [ref=e316]:\n    - heading \"Sign in\" [level=1] [ref=e317]\n    - paragraph [ref=e318]:\n      - link \"register\" [ref=e319] [cursor=pointer]:\n        - /url: \"#/register\"\n        - text: Need an account?\n    - list [ref=e326]:\n      - listitem [ref=e328]: credentials invalid\n    - form \"Login form\" [ref=e320]:\n      - group [ref=e321]:\n        - textbox \"Email\" [ref=e322]: demo@conduit-qa.io\n      - group [ref=e323]:\n        - textbox \"Password\" [active] [ref=e324]: Demo-pass-123\n      - button \"Sign in\" [ref=e325] [cursor=pointer]\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "37ab722171d285d7.webp"
+    },
+    {
+      "idx": 11,
+      "started_ms": 30840,
+      "duration_ms": 2414,
+      "action": {
+        "tools": [
+          {
+            "name": "click",
+            "input": {
+              "ref": "e325"
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e329]:\n          - link \"New Post\" [ref=e330] [cursor=pointer]:\n            - /url: \"#/article/create\"\n            - generic [ref=e331]: \uf12c\n            - text: New Post\n        - listitem [ref=e332]:\n          - link \"Settings\" [ref=e333] [cursor=pointer]:\n            - /url: \"#/settings\"\n            - generic [ref=e334]: \uf13d\n            - text: Settings\n        - listitem [ref=e335]:\n          - link \"demo\" [ref=e336] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n  - generic [ref=e337]:\n    - generic [ref=e339]:\n      - heading \"conduit\" [level=1] [ref=e340]\n      - paragraph [ref=e341]: A place to share your knowledge.\n    - generic [ref=e343]:\n      - generic [ref=e344]:\n        - list [ref=e346]:\n          - listitem [ref=e347]:\n            - link \"global-feed\" [ref=e348]:\n              - /url: \"#/\"\n              - text: Global Feed\n          - listitem [ref=e349]:\n            - link \"my-feed\" [ref=e350] [cursor=pointer]:\n              - /url: \"#/my-feeds\"\n              - text: Your Feed\n        - generic [ref=e351]:\n          - generic [ref=e352]:\n            - link \"profile\" [ref=e353] [cursor=pointer]:\n              - /url: \"#/profile/author\"\n              - img \"author\" [ref=e354]\n            - generic [ref=e355]:\n              - link \"profile\" [ref=e356] [cursor=pointer]:\n                - /url: \"#/profile/author\"\n                - text: author\n              - generic [ref=e357]: Wed Nov 25 2026\n            - button \"Favorite article\" [ref=e358] [cursor=pointer]:\n              - generic [ref=e359]: \uf141\n              - text: \"0\"\n          - link \"article\" [ref=e360] [cursor=pointer]:\n            - /url: \"#/article/small-pull-requests\"\n            - heading \"Small pull requests\" [level=1] [ref=e361]\n            - paragraph [ref=e362]: Ship less, more often\n            - text: Read more...\n            - list [ref=e363]:\n              - listitem [ref=e364]: craft\n        - generic [ref=e365]:\n          - generic [ref=e366]:\n            - link \"profile\" [ref=e367] [cursor=pointer]:\n              - /url: \"#/profile/author\"\n              - img \"author\" [ref=e368]\n            - generic [ref=e369]:\n              - link \"profile\" [ref=e370] [cursor=pointer]:\n                - /url: \"#/profile/author\"\n                - text: author\n              - generic [ref=e371]: Wed Nov 25 2026\n            - button \"Favorite article\" [ref=e372] [cursor=pointer]:\n              - generic [ref=e373]: \uf141\n              - text: \"0\"\n          - link \"article\" [ref=e374] [cursor=pointer]:\n            - /url: \"#/article/writing-tests-that-matter\"\n            - heading \"Writing tests that matter\" [level=1] [ref=e375]\n            - paragraph [ref=e376]: Tests as specs\n            - text: Read more...\n            - list [ref=e377]:\n              - listitem [ref=e378]: craft\n              - listitem [ref=e379]: testing\n        - generic [ref=e380]:\n          - generic [ref=e381]:\n            - link \"profile\" [ref=e382] [cursor=pointer]:\n              - /url: \"#/profile/author\"\n              - img \"author\" [ref=e383]\n            - generic [ref=e384]:\n              - link \"profile\" [ref=e385] [cursor=pointer]:\n                - /url: \"#/profile/author\"\n                - text: author\n              - generic [ref=e386]: Wed Nov 25 2026\n            - button \"Favorite article\" [ref=e387] [cursor=pointer]:\n              - generic [ref=e388]: \uf141\n              - text: \"0\"\n          - link \"article\" [ref=e389] [cursor=pointer]:\n            - /url: \"#/article/how-to-train-your-dragon\"\n            - heading \"How to train your dragon\" [level=1] [ref=e390]\n            - paragraph [ref=e391]: Ever wonder how?\n            - text: Read more...\n            - list [ref=e392]:\n              - listitem [ref=e393]: dragons\n              - listitem [ref=e394]: training\n        - generic [ref=e395]:\n          - generic [ref=e396]:\n            - link \"profile\" [ref=e397] [cursor=pointer]:\n              - /url: \"#/profile/demo\"\n              - img \"demo\" [ref=e398]\n            - generic [ref=e399]:\n              - link \"profile\" [ref=e400] [cursor=pointer]:\n                - /url: \"#/profile/demo\"\n                - text: demo\n              - generic [ref=e401]: Wed Nov 25 2026\n            - button \"Favorite article\" [ref=e402] [cursor=pointer]:\n              - generic [ref=e403]: \uf141\n              - text: \"0\"\n          - link \"article\" [ref=e404] [cursor=pointer]:\n            - /url: \"#/article/my-first-post\"\n            - heading \"My first post\" [level=1] [ref=e405]\n            - paragraph [ref=e406]: Hello from demo\n            - text: Read more...\n            - list [ref=e407]:\n              - listitem [ref=e408]: intro\n        - list [ref=e409]:\n          - listitem:\n            - link \"Go to page 1\" [ref=e410]:\n              - /url: \"javascript:\"\n              - text: \"1\"\n      - generic [ref=e412]:\n        - paragraph [ref=e413]: Popular Tags\n        - generic [ref=e414]:\n          - link \"intro\" [ref=e415] [cursor=pointer]:\n            - /url: \"#/tag/intro\"\n          - link \"dragons\" [ref=e416] [cursor=pointer]:\n            - /url: \"#/tag/dragons\"\n          - link \"training\" [ref=e417] [cursor=pointer]:\n            - /url: \"#/tag/training\"\n          - link \"testing\" [ref=e418] [cursor=pointer]:\n            - /url: \"#/tag/testing\"\n          - link \"craft\" [ref=e419] [cursor=pointer]:\n            - /url: \"#/tag/craft\"\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "6f1df832e6843524.webp"
+    },
+    {
+      "idx": 12,
+      "started_ms": 33258,
+      "duration_ms": 2272,
+      "action": {
+        "tools": [
+          {
+            "name": "navigate",
+            "input": {
+              "url": "http://conduit:8080/#/article/create"
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [
+          "Demo login works. Now I'll create the article."
+        ],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/article/create\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e329]:\n          - link \"New Post\" [ref=e330] [cursor=pointer]:\n            - /url: \"#/article/create\"\n            - generic [ref=e331]: \uf12c\n            - text: New Post\n        - listitem [ref=e332]:\n          - link \"Settings\" [ref=e333] [cursor=pointer]:\n            - /url: \"#/settings\"\n            - generic [ref=e334]: \uf13d\n            - text: Settings\n        - listitem [ref=e335]:\n          - link \"demo\" [ref=e336] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n  - generic [ref=e424]:\n    - group [ref=e425]:\n      - textbox \"Title\" [ref=e426]:\n        - /placeholder: Article Title\n    - group [ref=e427]:\n      - textbox \"Description\" [ref=e428]:\n        - /placeholder: What's this article about?\n    - group [ref=e429]:\n      - textbox \"Body\" [ref=e430]:\n        - /placeholder: Write your article (in markdown)\n    - group [ref=e431]:\n      - textbox \"Tags\" [ref=e432]:\n        - /placeholder: Enter tags\n    - button \"Publish Article\" [disabled] [ref=e433]\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "d76f1fb8639150af.webp"
+    },
+    {
+      "idx": 13,
+      "started_ms": 35537,
+      "duration_ms": 4090,
+      "action": {
+        "tools": [
+          {
+            "name": "type",
+            "input": {
+              "ref": "e426",
+              "text": "QA Test Article Alpha"
+            }
+          },
+          {
+            "name": "type",
+            "input": {
+              "ref": "e428",
+              "text": "A test article description"
+            }
+          },
+          {
+            "name": "type",
+            "input": {
+              "ref": "e430",
+              "text": "This is the body of the QA test article."
+            }
+          },
+          {
+            "name": "type",
+            "input": {
+              "ref": "e432",
+              "text": "qatag1"
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/article/create\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e329]:\n          - link \"New Post\" [ref=e330] [cursor=pointer]:\n            - /url: \"#/article/create\"\n            - generic [ref=e331]: \uf12c\n            - text: New Post\n        - listitem [ref=e332]:\n          - link \"Settings\" [ref=e333] [cursor=pointer]:\n            - /url: \"#/settings\"\n            - generic [ref=e334]: \uf13d\n            - text: Settings\n        - listitem [ref=e335]:\n          - link \"demo\" [ref=e336] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n  - generic [ref=e424]:\n    - group [ref=e425]:\n      - textbox \"Title\" [active] [ref=e426]:\n        - /placeholder: Article Title\n        - text: QA Test Article Alpha\n    - group [ref=e427]:\n      - textbox \"Description\" [ref=e428]:\n        - /placeholder: What's this article about?\n    - group [ref=e429]:\n      - textbox \"Body\" [ref=e430]:\n        - /placeholder: Write your article (in markdown)\n    - group [ref=e431]:\n      - textbox \"Tags\" [ref=e432]:\n        - /placeholder: Enter tags\n    - button \"Publish Article\" [disabled] [ref=e433]\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          },
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/article/create\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e329]:\n          - link \"New Post\" [ref=e330] [cursor=pointer]:\n            - /url: \"#/article/create\"\n            - generic [ref=e331]: \uf12c\n            - text: New Post\n        - listitem [ref=e332]:\n          - link \"Settings\" [ref=e333] [cursor=pointer]:\n            - /url: \"#/settings\"\n            - generic [ref=e334]: \uf13d\n            - text: Settings\n        - listitem [ref=e335]:\n          - link \"demo\" [ref=e336] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n  - generic [ref=e424]:\n    - group [ref=e425]:\n      - textbox \"Title\" [ref=e426]:\n        - /placeholder: Article Title\n        - text: QA Test Article Alpha\n    - group [ref=e427]:\n      - textbox \"Description\" [active] [ref=e428]:\n        - /placeholder: What's this article about?\n        - text: A test article description\n    - group [ref=e429]:\n      - textbox \"Body\" [ref=e430]:\n        - /placeholder: Write your article (in markdown)\n    - group [ref=e431]:\n      - textbox \"Tags\" [ref=e432]:\n        - /placeholder: Enter tags\n    - button \"Publish Article\" [disabled] [ref=e433]\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          },
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/article/create\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e329]:\n          - link \"New Post\" [ref=e330] [cursor=pointer]:\n            - /url: \"#/article/create\"\n            - generic [ref=e331]: \uf12c\n            - text: New Post\n        - listitem [ref=e332]:\n          - link \"Settings\" [ref=e333] [cursor=pointer]:\n            - /url: \"#/settings\"\n            - generic [ref=e334]: \uf13d\n            - text: Settings\n        - listitem [ref=e335]:\n          - link \"demo\" [ref=e336] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n  - generic [ref=e424]:\n    - group [ref=e425]:\n      - textbox \"Title\" [ref=e426]:\n        - /placeholder: Article Title\n        - text: QA Test Article Alpha\n    - group [ref=e427]:\n      - textbox \"Description\" [ref=e428]:\n        - /placeholder: What's this article about?\n        - text: A test article description\n    - group [ref=e429]:\n      - textbox \"Body\" [active] [ref=e430]:\n        - /placeholder: Write your article (in markdown)\n        - text: This is the body of the QA test article.\n    - group [ref=e431]:\n      - textbox \"Tags\" [ref=e432]:\n        - /placeholder: Enter tags\n    - button \"Publish Article\" [ref=e433] [cursor=pointer]\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          },
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/article/create\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e329]:\n          - link \"New Post\" [ref=e330] [cursor=pointer]:\n            - /url: \"#/article/create\"\n            - generic [ref=e331]: \uf12c\n            - text: New Post\n        - listitem [ref=e332]:\n          - link \"Settings\" [ref=e333] [cursor=pointer]:\n            - /url: \"#/settings\"\n            - generic [ref=e334]: \uf13d\n            - text: Settings\n        - listitem [ref=e335]:\n          - link \"demo\" [ref=e336] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n  - generic [ref=e424]:\n    - group [ref=e425]:\n      - textbox \"Title\" [ref=e426]:\n        - /placeholder: Article Title\n        - text: QA Test Article Alpha\n    - group [ref=e427]:\n      - textbox \"Description\" [ref=e428]:\n        - /placeholder: What's this article about?\n        - text: A test article description\n    - group [ref=e429]:\n      - textbox \"Body\" [ref=e430]:\n        - /placeholder: Write your article (in markdown)\n        - text: This is the body of the QA test article.\n    - group [ref=e431]:\n      - textbox \"Tags\" [active] [ref=e432]:\n        - /placeholder: Enter tags\n        - text: qatag1\n    - button \"Publish Article\" [ref=e433] [cursor=pointer]\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "35764643b394c989.webp"
+    },
+    {
+      "idx": 14,
+      "started_ms": 39634,
+      "duration_ms": 3169,
+      "action": {
+        "tools": [
+          {
+            "name": "press",
+            "input": {
+              "key": "Enter"
+            }
+          },
+          {
+            "name": "type",
+            "input": {
+              "ref": "e432",
+              "text": "qatag2"
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [
+          "The first tag is in the input but not yet committed. I'll press Enter to add it, then enter the second tag."
+        ],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/article/create\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e329]:\n          - link \"New Post\" [ref=e330] [cursor=pointer]:\n            - /url: \"#/article/create\"\n            - generic [ref=e331]: \uf12c\n            - text: New Post\n        - listitem [ref=e332]:\n          - link \"Settings\" [ref=e333] [cursor=pointer]:\n            - /url: \"#/settings\"\n            - generic [ref=e334]: \uf13d\n            - text: Settings\n        - listitem [ref=e335]:\n          - link \"demo\" [ref=e336] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n  - generic [ref=e424]:\n    - group [ref=e425]:\n      - textbox \"Title\" [ref=e426]:\n        - /placeholder: Article Title\n        - text: QA Test Article Alpha\n    - group [ref=e427]:\n      - textbox \"Description\" [ref=e428]:\n        - /placeholder: What's this article about?\n        - text: A test article description\n    - group [ref=e429]:\n      - textbox \"Body\" [ref=e430]:\n        - /placeholder: Write your article (in markdown)\n        - text: This is the body of the QA test article.\n    - group [ref=e431]:\n      - textbox \"Tags\" [active] [ref=e432]:\n        - /placeholder: Enter tags\n      - generic [ref=e435]:\n        - 'button \"Delete tag: qatag1\" [ref=e436] [cursor=pointer]': \uf129\n        - text: qatag1\n    - button \"Publish Article\" [ref=e433] [cursor=pointer]\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          },
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/article/create\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e329]:\n          - link \"New Post\" [ref=e330] [cursor=pointer]:\n            - /url: \"#/article/create\"\n            - generic [ref=e331]: \uf12c\n            - text: New Post\n        - listitem [ref=e332]:\n          - link \"Settings\" [ref=e333] [cursor=pointer]:\n            - /url: \"#/settings\"\n            - generic [ref=e334]: \uf13d\n            - text: Settings\n        - listitem [ref=e335]:\n          - link \"demo\" [ref=e336] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n  - generic [ref=e424]:\n    - group [ref=e425]:\n      - textbox \"Title\" [ref=e426]:\n        - /placeholder: Article Title\n        - text: QA Test Article Alpha\n    - group [ref=e427]:\n      - textbox \"Description\" [ref=e428]:\n        - /placeholder: What's this article about?\n        - text: A test article description\n    - group [ref=e429]:\n      - textbox \"Body\" [ref=e430]:\n        - /placeholder: Write your article (in markdown)\n        - text: This is the body of the QA test article.\n    - group [ref=e431]:\n      - textbox \"Tags\" [active] [ref=e432]:\n        - /placeholder: Enter tags\n        - text: qatag2\n      - generic [ref=e435]:\n        - 'button \"Delete tag: qatag1\" [ref=e436] [cursor=pointer]': \uf129\n        - text: qatag1\n    - button \"Publish Article\" [ref=e433] [cursor=pointer]\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "f6eabf05b001e266.webp"
+    },
+    {
+      "idx": 15,
+      "started_ms": 42809,
+      "duration_ms": 1647,
+      "action": {
+        "tools": [
+          {
+            "name": "press",
+            "input": {
+              "key": "Enter"
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/article/create\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e329]:\n          - link \"New Post\" [ref=e330] [cursor=pointer]:\n            - /url: \"#/article/create\"\n            - generic [ref=e331]: \uf12c\n            - text: New Post\n        - listitem [ref=e332]:\n          - link \"Settings\" [ref=e333] [cursor=pointer]:\n            - /url: \"#/settings\"\n            - generic [ref=e334]: \uf13d\n            - text: Settings\n        - listitem [ref=e335]:\n          - link \"demo\" [ref=e336] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n  - generic [ref=e424]:\n    - group [ref=e425]:\n      - textbox \"Title\" [ref=e426]:\n        - /placeholder: Article Title\n        - text: QA Test Article Alpha\n    - group [ref=e427]:\n      - textbox \"Description\" [ref=e428]:\n        - /placeholder: What's this article about?\n        - text: A test article description\n    - group [ref=e429]:\n      - textbox \"Body\" [ref=e430]:\n        - /placeholder: Write your article (in markdown)\n        - text: This is the body of the QA test article.\n    - group [ref=e431]:\n      - textbox \"Tags\" [active] [ref=e432]:\n        - /placeholder: Enter tags\n      - generic [ref=e434]:\n        - generic [ref=e435]:\n          - 'button \"Delete tag: qatag1\" [ref=e436] [cursor=pointer]': \uf129\n          - text: qatag1\n        - generic [ref=e437]:\n          - 'button \"Delete tag: qatag2\" [ref=e438] [cursor=pointer]': \uf129\n          - text: qatag2\n    - button \"Publish Article\" [ref=e433] [cursor=pointer]\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "bd4375662ac5056a.webp"
+    },
+    {
+      "idx": 16,
+      "started_ms": 44459,
+      "duration_ms": 2079,
+      "action": {
+        "tools": [
+          {
+            "name": "click",
+            "input": {
+              "ref": "e433"
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/article/qa-test-article-alpha\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e329]:\n          - link \"New Post\" [ref=e330] [cursor=pointer]:\n            - /url: \"#/article/create\"\n            - generic [ref=e331]: \uf12c\n            - text: New Post\n        - listitem [ref=e332]:\n          - link \"Settings\" [ref=e333] [cursor=pointer]:\n            - /url: \"#/settings\"\n            - generic [ref=e334]: \uf13d\n            - text: Settings\n        - listitem [ref=e335]:\n          - link \"demo\" [ref=e336] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n  - generic [ref=e439]:\n    - generic [ref=e441]:\n      - heading \"QA Test Article Alpha\" [level=1] [ref=e442]\n      - generic [ref=e443]:\n        - link \"profile\" [ref=e444] [cursor=pointer]:\n          - /url: \"#/profile/demo\"\n          - img \"demo\" [ref=e445]\n        - generic [ref=e446]:\n          - link \"profile\" [ref=e447] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n            - text: demo\n          - generic [ref=e448]: 11/25/2026\n        - button \"Favorite article\" [ref=e449] [cursor=pointer]:\n          - generic [ref=e450]: \uf141\n          - text: Favorite Article (0)\n        - link \"Edit article\" [ref=e451] [cursor=pointer]:\n          - /url: \"#/article/qa-test-article-alpha/edit\"\n          - generic [ref=e452]: \uf2bf\n          - text: Edit Article\n        - button \"Delete article\" [ref=e453] [cursor=pointer]:\n          - generic [ref=e454]: \uf252\n          - text: Delete Article\n    - generic [ref=e455]:\n      - generic [ref=e456]:\n        - paragraph [ref=e458]: This is the body of the QA test article.\n        - list [ref=e459]:\n          - listitem [ref=e460]: qatag1\n          - listitem [ref=e461]: qatag2\n      - separator [ref=e462]\n      - generic [ref=e464]:\n        - link \"profile\" [ref=e465] [cursor=pointer]:\n          - /url: \"#/profile/demo\"\n          - img \"demo\" [ref=e466]\n        - generic [ref=e467]:\n          - link \"profile\" [ref=e468] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n            - text: demo\n          - generic [ref=e469]: 11/25/2026\n        - button \"Favorite article\" [ref=e470] [cursor=pointer]:\n          - generic [ref=e471]: \uf141\n          - text: Favorite Article (0)\n        - link \"Edit article\" [ref=e472] [cursor=pointer]:\n          - /url: \"#/article/qa-test-article-alpha/edit\"\n          - generic [ref=e473]: \uf2bf\n          - text: Edit Article\n        - button \"Delete article\" [ref=e474] [cursor=pointer]:\n          - generic [ref=e475]: \uf252\n          - text: Delete Article\n    - generic [ref=e479]:\n      - textbox \"Write comment\" [ref=e481]:\n        - /placeholder: Write a comment...\n      - generic [ref=e482]:\n        - img \"demo\" [ref=e483]\n        - button \"Submit\" [disabled] [ref=e484]: Post Comment\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "2a9dbca713fb0b24.webp"
+    },
+    {
+      "idx": 17,
+      "started_ms": 46545,
+      "duration_ms": 2702,
+      "action": {
+        "tools": [
+          {
+            "name": "navigate",
+            "input": {
+              "url": "http://conduit:8080/#/profile/demo"
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [
+          "Article published with both tags. Now I'll open the profile to confirm it appears there."
+        ],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/profile/demo\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e329]:\n          - link \"New Post\" [ref=e330] [cursor=pointer]:\n            - /url: \"#/article/create\"\n            - generic [ref=e331]: \uf12c\n            - text: New Post\n        - listitem [ref=e332]:\n          - link \"Settings\" [ref=e333] [cursor=pointer]:\n            - /url: \"#/settings\"\n            - generic [ref=e334]: \uf13d\n            - text: Settings\n        - listitem [ref=e335]:\n          - link \"demo\" [ref=e336] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n  - generic [ref=e485]:\n    - generic [ref=e489]:\n      - img \"demo\" [ref=e490]\n      - heading \"demo\" [level=4] [ref=e491]\n      - paragraph [ref=e492]: Demo account\n      - link \"Edit profile settings\" [ref=e493] [cursor=pointer]:\n        - /url: \"#/settings\"\n        - generic [ref=e494]: \uf13d\n        - text: Edit profile settings\n    - generic [ref=e497]:\n      - list [ref=e499]:\n        - listitem [ref=e500]:\n          - link \"profile\" [ref=e501]:\n            - /url: \"#/profile/demo\"\n            - text: My articles\n        - listitem [ref=e502]:\n          - link \"profile-favorites\" [ref=e503] [cursor=pointer]:\n            - /url: \"#/profile/demo/favorites\"\n            - text: Favorited Articles\n      - generic [ref=e504]:\n        - generic [ref=e505]:\n          - link \"profile\" [ref=e506] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n            - img \"demo\" [ref=e507]\n          - generic [ref=e508]:\n            - link \"profile\" [ref=e509] [cursor=pointer]:\n              - /url: \"#/profile/demo\"\n              - text: demo\n            - generic [ref=e510]: Wed Nov 25 2026\n          - button \"Favorite article\" [ref=e511] [cursor=pointer]:\n            - generic [ref=e512]: \uf141\n            - text: \"0\"\n        - link \"article\" [ref=e513] [cursor=pointer]:\n          - /url: \"#/article/qa-test-article-alpha\"\n          - heading \"QA Test Article Alpha\" [level=1] [ref=e514]\n          - paragraph [ref=e515]: A test article description\n          - text: Read more...\n          - list [ref=e516]:\n            - listitem [ref=e517]: qatag1\n            - listitem [ref=e518]: qatag2\n      - generic [ref=e519]:\n        - generic [ref=e520]:\n          - link \"profile\" [ref=e521] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n            - img \"demo\" [ref=e522]\n          - generic [ref=e523]:\n            - link \"profile\" [ref=e524] [cursor=pointer]:\n              - /url: \"#/profile/demo\"\n              - text: demo\n            - generic [ref=e525]: Wed Nov 25 2026\n          - button \"Favorite article\" [ref=e526] [cursor=pointer]:\n            - generic [ref=e527]: \uf141\n            - text: \"0\"\n        - link \"article\" [ref=e528] [cursor=pointer]:\n          - /url: \"#/article/my-first-post\"\n          - heading \"My first post\" [level=1] [ref=e529]\n          - paragraph [ref=e530]: Hello from demo\n          - text: Read more...\n          - list [ref=e531]:\n            - listitem [ref=e532]: intro\n      - list [ref=e533]:\n        - listitem:\n          - link \"Go to page 1\" [ref=e534]:\n            - /url: \"javascript:\"\n            - text: \"1\"\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "8591a313df8e34ed.webp"
+    },
+    {
+      "idx": 18,
+      "started_ms": 49265,
+      "duration_ms": 2969,
+      "action": {
+        "tools": [
+          {
+            "name": "navigate",
+            "input": {
+              "url": "http://conduit:8080/#/article/writing-tests-that-matter"
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [
+          "Flow 2 is done and the article shows on the profile. Flow 3: open an article by author."
+        ],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/article/writing-tests-that-matter\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e329]:\n          - link \"New Post\" [ref=e330] [cursor=pointer]:\n            - /url: \"#/article/create\"\n            - generic [ref=e331]: \uf12c\n            - text: New Post\n        - listitem [ref=e332]:\n          - link \"Settings\" [ref=e333] [cursor=pointer]:\n            - /url: \"#/settings\"\n            - generic [ref=e334]: \uf13d\n            - text: Settings\n        - listitem [ref=e335]:\n          - link \"demo\" [ref=e336] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n  - generic [ref=e535]:\n    - generic [ref=e539]:\n      - heading \"Writing tests that matter\" [level=1] [ref=e540]\n      - generic [ref=e541]:\n        - link \"profile\" [ref=e542] [cursor=pointer]:\n          - /url: \"#/profile/author\"\n          - img \"author\" [ref=e543]\n        - generic [ref=e544]:\n          - link \"profile\" [ref=e545] [cursor=pointer]:\n            - /url: \"#/profile/author\"\n            - text: author\n          - generic [ref=e546]: 11/25/2026\n        - button \"Follow\" [ref=e547] [cursor=pointer]:\n          - generic [ref=e548]: \uf217\n          - text: Follow author\n        - button \"Favorite article\" [ref=e549] [cursor=pointer]:\n          - generic [ref=e550]: \uf141\n          - text: Favorite Article (0)\n    - generic [ref=e551]:\n      - generic [ref=e552]:\n        - paragraph [ref=e554]: Name the change that would make it fail.\n        - list [ref=e555]:\n          - listitem [ref=e556]: craft\n          - listitem [ref=e557]: testing\n      - separator [ref=e558]\n      - generic [ref=e560]:\n        - link \"profile\" [ref=e561] [cursor=pointer]:\n          - /url: \"#/profile/author\"\n          - img \"author\" [ref=e562]\n        - generic [ref=e563]:\n          - link \"profile\" [ref=e564] [cursor=pointer]:\n            - /url: \"#/profile/author\"\n            - text: author\n          - generic [ref=e565]: 11/25/2026\n        - button \"Follow\" [ref=e566] [cursor=pointer]:\n          - generic [ref=e567]: \uf217\n          - text: Follow author\n        - button \"Favorite article\" [ref=e568] [cursor=pointer]:\n          - generic [ref=e569]: \uf141\n          - text: Favorite Article (0)\n    - generic [ref=e572]:\n      - textbox \"Write comment\" [ref=e574]:\n        - /placeholder: Write a comment...\n      - generic [ref=e575]:\n        - img \"demo\" [ref=e576]\n        - button \"Submit\" [disabled] [ref=e577]: Post Comment\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "d01b0e2f9fffcf9b.webp"
+    },
+    {
+      "idx": 19,
+      "started_ms": 52239,
+      "duration_ms": 2033,
+      "action": {
+        "tools": [
+          {
+            "name": "click",
+            "input": {
+              "ref": "e549"
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/article/writing-tests-that-matter\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e329]:\n          - link \"New Post\" [ref=e330] [cursor=pointer]:\n            - /url: \"#/article/create\"\n            - generic [ref=e331]: \uf12c\n            - text: New Post\n        - listitem [ref=e332]:\n          - link \"Settings\" [ref=e333] [cursor=pointer]:\n            - /url: \"#/settings\"\n            - generic [ref=e334]: \uf13d\n            - text: Settings\n        - listitem [ref=e335]:\n          - link \"demo\" [ref=e336] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n  - generic [ref=e535]:\n    - generic [ref=e539]:\n      - heading \"Writing tests that matter\" [level=1] [ref=e540]\n      - generic [ref=e541]:\n        - link \"profile\" [ref=e542] [cursor=pointer]:\n          - /url: \"#/profile/author\"\n          - img \"author\" [ref=e543]\n        - generic [ref=e544]:\n          - link \"profile\" [ref=e545] [cursor=pointer]:\n            - /url: \"#/profile/author\"\n            - text: author\n          - generic [ref=e546]: 11/25/2026\n        - button \"Follow\" [ref=e547] [cursor=pointer]:\n          - generic [ref=e548]: \uf217\n          - text: Follow author\n        - button \"Unfavorite article\" [ref=e578] [cursor=pointer]:\n          - generic [ref=e550]: \uf141\n          - text: Unfavorite Article (1)\n    - generic [ref=e551]:\n      - generic [ref=e552]:\n        - paragraph [ref=e554]: Name the change that would make it fail.\n        - list [ref=e555]:\n          - listitem [ref=e556]: craft\n          - listitem [ref=e557]: testing\n      - separator [ref=e558]\n      - generic [ref=e560]:\n        - link \"profile\" [ref=e561] [cursor=pointer]:\n          - /url: \"#/profile/author\"\n          - img \"author\" [ref=e562]\n        - generic [ref=e563]:\n          - link \"profile\" [ref=e564] [cursor=pointer]:\n            - /url: \"#/profile/author\"\n            - text: author\n          - generic [ref=e565]: 11/25/2026\n        - button \"Follow\" [ref=e566] [cursor=pointer]:\n          - generic [ref=e567]: \uf217\n          - text: Follow author\n        - button \"Unfavorite article\" [ref=e579] [cursor=pointer]:\n          - generic [ref=e569]: \uf141\n          - text: Unfavorite Article (1)\n    - generic [ref=e572]:\n      - textbox \"Write comment\" [ref=e574]:\n        - /placeholder: Write a comment...\n      - generic [ref=e575]:\n        - img \"demo\" [ref=e576]\n        - button \"Submit\" [disabled] [ref=e577]: Post Comment\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "eb57753bb8baa3e0.webp"
+    },
+    {
+      "idx": 20,
+      "started_ms": 54275,
+      "duration_ms": 2962,
+      "action": {
+        "tools": [
+          {
+            "name": "click",
+            "input": {
+              "ref": "e574"
+            }
+          },
+          {
+            "name": "type",
+            "input": {
+              "ref": "e574",
+              "text": "Great read, thanks for sharing!"
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [
+          "Favourited (count is now 1). Next, the comment."
+        ],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/article/writing-tests-that-matter\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e329]:\n          - link \"New Post\" [ref=e330] [cursor=pointer]:\n            - /url: \"#/article/create\"\n            - generic [ref=e331]: \uf12c\n            - text: New Post\n        - listitem [ref=e332]:\n          - link \"Settings\" [ref=e333] [cursor=pointer]:\n            - /url: \"#/settings\"\n            - generic [ref=e334]: \uf13d\n            - text: Settings\n        - listitem [ref=e335]:\n          - link \"demo\" [ref=e336] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n  - generic [ref=e535]:\n    - generic [ref=e539]:\n      - heading \"Writing tests that matter\" [level=1] [ref=e540]\n      - generic [ref=e541]:\n        - link \"profile\" [ref=e542] [cursor=pointer]:\n          - /url: \"#/profile/author\"\n          - img \"author\" [ref=e543]\n        - generic [ref=e544]:\n          - link \"profile\" [ref=e545] [cursor=pointer]:\n            - /url: \"#/profile/author\"\n            - text: author\n          - generic [ref=e546]: 11/25/2026\n        - button \"Follow\" [ref=e547] [cursor=pointer]:\n          - generic [ref=e548]: \uf217\n          - text: Follow author\n        - button \"Unfavorite article\" [ref=e578] [cursor=pointer]:\n          - generic [ref=e550]: \uf141\n          - text: Unfavorite Article (1)\n    - generic [ref=e551]:\n      - generic [ref=e552]:\n        - paragraph [ref=e554]: Name the change that would make it fail.\n        - list [ref=e555]:\n          - listitem [ref=e556]: craft\n          - listitem [ref=e557]: testing\n      - separator [ref=e558]\n      - generic [ref=e560]:\n        - link \"profile\" [ref=e561] [cursor=pointer]:\n          - /url: \"#/profile/author\"\n          - img \"author\" [ref=e562]\n        - generic [ref=e563]:\n          - link \"profile\" [ref=e564] [cursor=pointer]:\n            - /url: \"#/profile/author\"\n            - text: author\n          - generic [ref=e565]: 11/25/2026\n        - button \"Follow\" [ref=e566] [cursor=pointer]:\n          - generic [ref=e567]: \uf217\n          - text: Follow author\n        - button \"Unfavorite article\" [ref=e579] [cursor=pointer]:\n          - generic [ref=e569]: \uf141\n          - text: Unfavorite Article (1)\n    - generic [ref=e572]:\n      - textbox \"Write comment\" [active] [ref=e574]:\n        - /placeholder: Write a comment...\n      - generic [ref=e575]:\n        - img \"demo\" [ref=e576]\n        - button \"Submit\" [disabled] [ref=e577]: Post Comment\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          },
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/article/writing-tests-that-matter\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e329]:\n          - link \"New Post\" [ref=e330] [cursor=pointer]:\n            - /url: \"#/article/create\"\n            - generic [ref=e331]: \uf12c\n            - text: New Post\n        - listitem [ref=e332]:\n          - link \"Settings\" [ref=e333] [cursor=pointer]:\n            - /url: \"#/settings\"\n            - generic [ref=e334]: \uf13d\n            - text: Settings\n        - listitem [ref=e335]:\n          - link \"demo\" [ref=e336] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n  - generic [ref=e535]:\n    - generic [ref=e539]:\n      - heading \"Writing tests that matter\" [level=1] [ref=e540]\n      - generic [ref=e541]:\n        - link \"profile\" [ref=e542] [cursor=pointer]:\n          - /url: \"#/profile/author\"\n          - img \"author\" [ref=e543]\n        - generic [ref=e544]:\n          - link \"profile\" [ref=e545] [cursor=pointer]:\n            - /url: \"#/profile/author\"\n            - text: author\n          - generic [ref=e546]: 11/25/2026\n        - button \"Follow\" [ref=e547] [cursor=pointer]:\n          - generic [ref=e548]: \uf217\n          - text: Follow author\n        - button \"Unfavorite article\" [ref=e578] [cursor=pointer]:\n          - generic [ref=e550]: \uf141\n          - text: Unfavorite Article (1)\n    - generic [ref=e551]:\n      - generic [ref=e552]:\n        - paragraph [ref=e554]: Name the change that would make it fail.\n        - list [ref=e555]:\n          - listitem [ref=e556]: craft\n          - listitem [ref=e557]: testing\n      - separator [ref=e558]\n      - generic [ref=e560]:\n        - link \"profile\" [ref=e561] [cursor=pointer]:\n          - /url: \"#/profile/author\"\n          - img \"author\" [ref=e562]\n        - generic [ref=e563]:\n          - link \"profile\" [ref=e564] [cursor=pointer]:\n            - /url: \"#/profile/author\"\n            - text: author\n          - generic [ref=e565]: 11/25/2026\n        - button \"Follow\" [ref=e566] [cursor=pointer]:\n          - generic [ref=e567]: \uf217\n          - text: Follow author\n        - button \"Unfavorite article\" [ref=e579] [cursor=pointer]:\n          - generic [ref=e569]: \uf141\n          - text: Unfavorite Article (1)\n    - generic [ref=e572]:\n      - textbox \"Write comment\" [active] [ref=e574]:\n        - /placeholder: Write a comment...\n        - text: Great read, thanks for sharing!\n      - generic [ref=e575]:\n        - img \"demo\" [ref=e576]\n        - button \"Submit\" [ref=e577] [cursor=pointer]: Post Comment\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "2e63abbf4645e1f0.webp"
+    },
+    {
+      "idx": 21,
+      "started_ms": 57241,
+      "duration_ms": 2696,
+      "action": {
+        "tools": [
+          {
+            "name": "click",
+            "input": {
+              "ref": "e577"
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/article/writing-tests-that-matter\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e329]:\n          - link \"New Post\" [ref=e330] [cursor=pointer]:\n            - /url: \"#/article/create\"\n            - generic [ref=e331]: \uf12c\n            - text: New Post\n        - listitem [ref=e332]:\n          - link \"Settings\" [ref=e333] [cursor=pointer]:\n            - /url: \"#/settings\"\n            - generic [ref=e334]: \uf13d\n            - text: Settings\n        - listitem [ref=e335]:\n          - link \"demo\" [ref=e336] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n  - generic [ref=e535]:\n    - generic [ref=e539]:\n      - heading \"Writing tests that matter\" [level=1] [ref=e540]\n      - generic [ref=e541]:\n        - link \"profile\" [ref=e542] [cursor=pointer]:\n          - /url: \"#/profile/author\"\n          - img \"author\" [ref=e543]\n        - generic [ref=e544]:\n          - link \"profile\" [ref=e545] [cursor=pointer]:\n            - /url: \"#/profile/author\"\n            - text: author\n          - generic [ref=e546]: 11/25/2026\n        - button \"Follow\" [ref=e547] [cursor=pointer]:\n          - generic [ref=e548]: \uf217\n          - text: Follow author\n        - button \"Unfavorite article\" [ref=e578] [cursor=pointer]:\n          - generic [ref=e550]: \uf141\n          - text: Unfavorite Article (1)\n    - generic [ref=e551]:\n      - generic [ref=e552]:\n        - paragraph [ref=e554]: Name the change that would make it fail.\n        - list [ref=e555]:\n          - listitem [ref=e556]: craft\n          - listitem [ref=e557]: testing\n      - separator [ref=e558]\n      - generic [ref=e560]:\n        - link \"profile\" [ref=e561] [cursor=pointer]:\n          - /url: \"#/profile/author\"\n          - img \"author\" [ref=e562]\n        - generic [ref=e563]:\n          - link \"profile\" [ref=e564] [cursor=pointer]:\n            - /url: \"#/profile/author\"\n            - text: author\n          - generic [ref=e565]: 11/25/2026\n        - button \"Follow\" [ref=e566] [cursor=pointer]:\n          - generic [ref=e567]: \uf217\n          - text: Follow author\n        - button \"Unfavorite article\" [ref=e579] [cursor=pointer]:\n          - generic [ref=e569]: \uf141\n          - text: Unfavorite Article (1)\n    - generic [ref=e571]:\n      - generic [ref=e572]:\n        - textbox \"Write comment\" [ref=e574]:\n          - /placeholder: Write a comment...\n        - generic [ref=e575]:\n          - img \"demo\" [ref=e576]\n          - button \"Submit\" [disabled] [ref=e577]: Post Comment\n      - generic [ref=e580]:\n        - paragraph [ref=e582]: Great read, thanks for sharing!\n        - generic [ref=e583]:\n          - link \"profile\" [ref=e584] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n            - img \"demo\" [ref=e585]\n          - link \"profile\" [ref=e586] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n            - text: demo\n          - generic [ref=e587]: 11/25/2026\n          - button \"Delete comment\" [ref=e589] [cursor=pointer]: \uf252\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "dc8353781f15e95e.webp"
+    },
+    {
+      "idx": 22,
+      "started_ms": 59943,
+      "duration_ms": 2840,
+      "action": {
+        "tools": [
+          {
+            "name": "navigate",
+            "input": {
+              "url": "http://conduit:8080/#/article/qa-test-article-alpha/edit"
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [
+          "Flow 3 is done. Flow 4: edit my article's title."
+        ],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/article/qa-test-article-alpha/edit\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e329]:\n          - link \"New Post\" [ref=e330] [cursor=pointer]:\n            - /url: \"#/article/create\"\n            - generic [ref=e331]: \uf12c\n            - text: New Post\n        - listitem [ref=e332]:\n          - link \"Settings\" [ref=e333] [cursor=pointer]:\n            - /url: \"#/settings\"\n            - generic [ref=e334]: \uf13d\n            - text: Settings\n        - listitem [ref=e335]:\n          - link \"demo\" [ref=e336] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n  - generic [ref=e594]:\n    - group [ref=e595]:\n      - textbox \"Title\" [ref=e596]:\n        - /placeholder: Article Title\n        - text: QA Test Article Alpha\n    - group [ref=e597]:\n      - textbox \"Description\" [ref=e598]:\n        - /placeholder: What's this article about?\n        - text: A test article description\n    - group [ref=e599]:\n      - textbox \"Body\" [ref=e600]:\n        - /placeholder: Write your article (in markdown)\n        - text: This is the body of the QA test article.\n    - group [ref=e601]:\n      - textbox \"Tags\" [ref=e602]:\n        - /placeholder: Enter tags\n      - generic [ref=e604]:\n        - generic [ref=e605]:\n          - 'button \"Delete tag: qatag1\" [ref=e606] [cursor=pointer]': \uf129\n          - text: qatag1\n        - generic [ref=e607]:\n          - 'button \"Delete tag: qatag2\" [ref=e608] [cursor=pointer]': \uf129\n          - text: qatag2\n    - button \"Publish Article\" [ref=e603] [cursor=pointer]\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "4d6cf2d24ce4a5de.webp"
+    },
+    {
+      "idx": 23,
+      "started_ms": 62786,
+      "duration_ms": 1837,
+      "action": {
+        "tools": [
+          {
+            "name": "type",
+            "input": {
+              "ref": "e596",
+              "text": "QA Test Article Alpha Edited"
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/article/qa-test-article-alpha/edit\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e329]:\n          - link \"New Post\" [ref=e330] [cursor=pointer]:\n            - /url: \"#/article/create\"\n            - generic [ref=e331]: \uf12c\n            - text: New Post\n        - listitem [ref=e332]:\n          - link \"Settings\" [ref=e333] [cursor=pointer]:\n            - /url: \"#/settings\"\n            - generic [ref=e334]: \uf13d\n            - text: Settings\n        - listitem [ref=e335]:\n          - link \"demo\" [ref=e336] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n  - generic [ref=e594]:\n    - group [ref=e595]:\n      - textbox \"Title\" [active] [ref=e596]:\n        - /placeholder: Article Title\n        - text: QA Test Article Alpha Edited\n    - group [ref=e597]:\n      - textbox \"Description\" [ref=e598]:\n        - /placeholder: What's this article about?\n        - text: A test article description\n    - group [ref=e599]:\n      - textbox \"Body\" [ref=e600]:\n        - /placeholder: Write your article (in markdown)\n        - text: This is the body of the QA test article.\n    - group [ref=e601]:\n      - textbox \"Tags\" [ref=e602]:\n        - /placeholder: Enter tags\n      - generic [ref=e604]:\n        - generic [ref=e605]:\n          - 'button \"Delete tag: qatag1\" [ref=e606] [cursor=pointer]': \uf129\n          - text: qatag1\n        - generic [ref=e607]:\n          - 'button \"Delete tag: qatag2\" [ref=e608] [cursor=pointer]': \uf129\n          - text: qatag2\n    - button \"Publish Article\" [ref=e603] [cursor=pointer]\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "966b214832837b92.webp"
+    },
+    {
+      "idx": 24,
+      "started_ms": 64628,
+      "duration_ms": 2678,
+      "action": {
+        "tools": [
+          {
+            "name": "click",
+            "input": {
+              "ref": "e603"
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/article/qa-test-article-alpha-edited\nTITLE: Conduit\n\n- generic [ref=e2]:\n  - navigation [ref=e3]:\n    - generic [ref=e4]:\n      - link \"global-feed\" [ref=e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=e6]:\n        - listitem [ref=e7]:\n          - link \"Home\" [ref=e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=e329]:\n          - link \"New Post\" [ref=e330] [cursor=pointer]:\n            - /url: \"#/article/create\"\n            - generic [ref=e331]: \uf12c\n            - text: New Post\n        - listitem [ref=e332]:\n          - link \"Settings\" [ref=e333] [cursor=pointer]:\n            - /url: \"#/settings\"\n            - generic [ref=e334]: \uf13d\n            - text: Settings\n        - listitem [ref=e335]:\n          - link \"demo\" [ref=e336] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n  - generic [ref=e609]:\n    - generic [ref=e611]:\n      - heading \"QA Test Article Alpha Edited\" [level=1] [ref=e612]\n      - generic [ref=e613]:\n        - link \"profile\" [ref=e614] [cursor=pointer]:\n          - /url: \"#/profile/demo\"\n          - img \"demo\" [ref=e615]\n        - generic [ref=e616]:\n          - link \"profile\" [ref=e617] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n            - text: demo\n          - generic [ref=e618]: 11/25/2026\n        - button \"Favorite article\" [ref=e619] [cursor=pointer]:\n          - generic [ref=e620]: \uf141\n          - text: Favorite Article (0)\n        - link \"Edit article\" [ref=e621] [cursor=pointer]:\n          - /url: \"#/article/qa-test-article-alpha-edited/edit\"\n          - generic [ref=e622]: \uf2bf\n          - text: Edit Article\n        - button \"Delete article\" [ref=e623] [cursor=pointer]:\n          - generic [ref=e624]: \uf252\n          - text: Delete Article\n    - generic [ref=e625]:\n      - generic [ref=e626]:\n        - paragraph [ref=e628]: This is the body of the QA test article.\n        - list [ref=e629]:\n          - listitem [ref=e630]: qatag1\n          - listitem [ref=e631]: qatag2\n      - separator [ref=e632]\n      - generic [ref=e634]:\n        - link \"profile\" [ref=e635] [cursor=pointer]:\n          - /url: \"#/profile/demo\"\n          - img \"demo\" [ref=e636]\n        - generic [ref=e637]:\n          - link \"profile\" [ref=e638] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n            - text: demo\n          - generic [ref=e639]: 11/25/2026\n        - button \"Favorite article\" [ref=e640] [cursor=pointer]:\n          - generic [ref=e641]: \uf141\n          - text: Favorite Article (0)\n        - link \"Edit article\" [ref=e642] [cursor=pointer]:\n          - /url: \"#/article/qa-test-article-alpha-edited/edit\"\n          - generic [ref=e643]: \uf2bf\n          - text: Edit Article\n        - button \"Delete article\" [ref=e644] [cursor=pointer]:\n          - generic [ref=e645]: \uf252\n          - text: Delete Article\n    - generic [ref=e648]:\n      - textbox \"Write comment\" [ref=e650]:\n        - /placeholder: Write a comment...\n      - generic [ref=e651]:\n        - img \"demo\" [ref=e652]\n        - button \"Submit\" [disabled] [ref=e653]: Post Comment\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - link \"global-feed\" [ref=e96] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=e97]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=e98] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=e100]:\n      - link \"Real world app\" [ref=e101] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "e24ca65b0d14f271.webp"
+    },
+    {
+      "idx": 25,
+      "started_ms": 67311,
+      "duration_ms": 2912,
+      "action": {
+        "tools": [
+          {
+            "name": "reload",
+            "input": {}
+          }
+        ]
+      },
+      "decision": {
+        "text": [
+          "The edit saved and the URL slug updated. Now I'll reload to check the change persists."
+        ],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/article/qa-test-article-alpha-edited\nTITLE: Conduit\n\n- generic [ref=f1e2]:\n  - navigation [ref=f1e3]:\n    - generic [ref=f1e4]:\n      - link \"global-feed\" [ref=f1e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=f1e6]:\n        - listitem [ref=f1e7]:\n          - link \"Home\" [ref=f1e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=f1e9]:\n          - link \"New Post\" [ref=f1e10] [cursor=pointer]:\n            - /url: \"#/article/create\"\n            - generic [ref=f1e11]: \uf12c\n            - text: New Post\n        - listitem [ref=f1e12]:\n          - link \"Settings\" [ref=f1e13] [cursor=pointer]:\n            - /url: \"#/settings\"\n            - generic [ref=f1e14]: \uf13d\n            - text: Settings\n        - listitem [ref=f1e15]:\n          - link \"demo\" [ref=f1e16] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n  - generic [ref=f1e17]:\n    - generic [ref=f1e19]:\n      - heading \"QA Test Article Alpha Edited\" [level=1] [ref=f1e20]\n      - generic [ref=f1e21]:\n        - link \"profile\" [ref=f1e22] [cursor=pointer]:\n          - /url: \"#/profile/demo\"\n          - img \"demo\" [ref=f1e23]\n        - generic [ref=f1e24]:\n          - link \"profile\" [ref=f1e25] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n            - text: demo\n          - generic [ref=f1e26]: 11/25/2026\n        - button \"Favorite article\" [ref=f1e27] [cursor=pointer]:\n          - generic [ref=f1e28]: \uf141\n          - text: Favorite Article (0)\n        - link \"Edit article\" [ref=f1e29] [cursor=pointer]:\n          - /url: \"#/article/qa-test-article-alpha-edited/edit\"\n          - generic [ref=f1e30]: \uf2bf\n          - text: Edit Article\n        - button \"Delete article\" [ref=f1e31] [cursor=pointer]:\n          - generic [ref=f1e32]: \uf252\n          - text: Delete Article\n    - generic [ref=f1e33]:\n      - generic [ref=f1e34]:\n        - paragraph [ref=f1e36]: This is the body of the QA test article.\n        - list [ref=f1e37]:\n          - listitem [ref=f1e38]: qatag1\n          - listitem [ref=f1e39]: qatag2\n      - separator [ref=f1e40]\n      - generic [ref=f1e42]:\n        - link \"profile\" [ref=f1e43] [cursor=pointer]:\n          - /url: \"#/profile/demo\"\n          - img \"demo\" [ref=f1e44]\n        - generic [ref=f1e45]:\n          - link \"profile\" [ref=f1e46] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n            - text: demo\n          - generic [ref=f1e47]: 11/25/2026\n        - button \"Favorite article\" [ref=f1e48] [cursor=pointer]:\n          - generic [ref=f1e49]: \uf141\n          - text: Favorite Article (0)\n        - link \"Edit article\" [ref=f1e50] [cursor=pointer]:\n          - /url: \"#/article/qa-test-article-alpha-edited/edit\"\n          - generic [ref=f1e51]: \uf2bf\n          - text: Edit Article\n        - button \"Delete article\" [ref=f1e52] [cursor=pointer]:\n          - generic [ref=f1e53]: \uf252\n          - text: Delete Article\n    - generic [ref=f1e56]:\n      - textbox \"Write comment\" [ref=f1e58]:\n        - /placeholder: Write a comment...\n      - generic [ref=f1e59]:\n        - img \"demo\" [ref=f1e60]\n        - button \"Submit\" [disabled] [ref=f1e61]: Post Comment\n  - contentinfo [ref=f1e62]:\n    - generic [ref=f1e63]:\n      - link \"global-feed\" [ref=f1e64] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=f1e65]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=f1e66] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=f1e68]:\n      - link \"Real world app\" [ref=f1e69] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "e24ca65b0d14f271.webp"
+    },
+    {
+      "idx": 26,
+      "started_ms": 70230,
+      "duration_ms": 2343,
+      "action": {
+        "tools": [
+          {
+            "name": "click",
+            "input": {
+              "ref": "f1e31"
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [
+          "The title change survived the reload. Now I'll delete the article."
+        ],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/\nTITLE: Conduit\n\n- generic [ref=f1e2]:\n  - navigation [ref=f1e3]:\n    - generic [ref=f1e4]:\n      - link \"global-feed\" [ref=f1e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=f1e6]:\n        - listitem [ref=f1e7]:\n          - link \"Home\" [ref=f1e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=f1e9]:\n          - link \"New Post\" [ref=f1e10] [cursor=pointer]:\n            - /url: \"#/article/create\"\n            - generic [ref=f1e11]: \uf12c\n            - text: New Post\n        - listitem [ref=f1e12]:\n          - link \"Settings\" [ref=f1e13] [cursor=pointer]:\n            - /url: \"#/settings\"\n            - generic [ref=f1e14]: \uf13d\n            - text: Settings\n        - listitem [ref=f1e15]:\n          - link \"demo\" [ref=f1e16] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n  - generic [ref=f1e70]:\n    - generic [ref=f1e72]:\n      - heading \"conduit\" [level=1] [ref=f1e73]\n      - paragraph [ref=f1e74]: A place to share your knowledge.\n    - generic [ref=f1e76]:\n      - generic [ref=f1e77]:\n        - list [ref=f1e79]:\n          - listitem [ref=f1e80]:\n            - link \"global-feed\" [ref=f1e81]:\n              - /url: \"#/\"\n              - text: Global Feed\n          - listitem [ref=f1e82]:\n            - link \"my-feed\" [ref=f1e83] [cursor=pointer]:\n              - /url: \"#/my-feeds\"\n              - text: Your Feed\n        - generic [ref=f1e84]:\n          - generic [ref=f1e85]:\n            - link \"profile\" [ref=f1e86] [cursor=pointer]:\n              - /url: \"#/profile/author\"\n              - img \"author\" [ref=f1e87]\n            - generic [ref=f1e88]:\n              - link \"profile\" [ref=f1e89] [cursor=pointer]:\n                - /url: \"#/profile/author\"\n                - text: author\n              - generic [ref=f1e90]: Wed Nov 25 2026\n            - button \"Favorite article\" [ref=f1e91] [cursor=pointer]:\n              - generic [ref=f1e92]: \uf141\n              - text: \"0\"\n          - link \"article\" [ref=f1e93] [cursor=pointer]:\n            - /url: \"#/article/small-pull-requests\"\n            - heading \"Small pull requests\" [level=1] [ref=f1e94]\n            - paragraph [ref=f1e95]: Ship less, more often\n            - text: Read more...\n            - list [ref=f1e96]:\n              - listitem [ref=f1e97]: craft\n        - generic [ref=f1e98]:\n          - generic [ref=f1e99]:\n            - link \"profile\" [ref=f1e100] [cursor=pointer]:\n              - /url: \"#/profile/author\"\n              - img \"author\" [ref=f1e101]\n            - generic [ref=f1e102]:\n              - link \"profile\" [ref=f1e103] [cursor=pointer]:\n                - /url: \"#/profile/author\"\n                - text: author\n              - generic [ref=f1e104]: Wed Nov 25 2026\n            - button \"Favorite article\" [ref=f1e105] [cursor=pointer]:\n              - generic [ref=f1e106]: \uf141\n              - text: \"1\"\n          - link \"article\" [ref=f1e107] [cursor=pointer]:\n            - /url: \"#/article/writing-tests-that-matter\"\n            - heading \"Writing tests that matter\" [level=1] [ref=f1e108]\n            - paragraph [ref=f1e109]: Tests as specs\n            - text: Read more...\n            - list [ref=f1e110]:\n              - listitem [ref=f1e111]: craft\n              - listitem [ref=f1e112]: testing\n        - generic [ref=f1e113]:\n          - generic [ref=f1e114]:\n            - link \"profile\" [ref=f1e115] [cursor=pointer]:\n              - /url: \"#/profile/author\"\n              - img \"author\" [ref=f1e116]\n            - generic [ref=f1e117]:\n              - link \"profile\" [ref=f1e118] [cursor=pointer]:\n                - /url: \"#/profile/author\"\n                - text: author\n              - generic [ref=f1e119]: Wed Nov 25 2026\n            - button \"Favorite article\" [ref=f1e120] [cursor=pointer]:\n              - generic [ref=f1e121]: \uf141\n              - text: \"0\"\n          - link \"article\" [ref=f1e122] [cursor=pointer]:\n            - /url: \"#/article/how-to-train-your-dragon\"\n            - heading \"How to train your dragon\" [level=1] [ref=f1e123]\n            - paragraph [ref=f1e124]: Ever wonder how?\n            - text: Read more...\n            - list [ref=f1e125]:\n              - listitem [ref=f1e126]: dragons\n              - listitem [ref=f1e127]: training\n        - generic [ref=f1e128]:\n          - generic [ref=f1e129]:\n            - link \"profile\" [ref=f1e130] [cursor=pointer]:\n              - /url: \"#/profile/demo\"\n              - img \"demo\" [ref=f1e131]\n            - generic [ref=f1e132]:\n              - link \"profile\" [ref=f1e133] [cursor=pointer]:\n                - /url: \"#/profile/demo\"\n                - text: demo\n              - generic [ref=f1e134]: Wed Nov 25 2026\n            - button \"Favorite article\" [ref=f1e135] [cursor=pointer]:\n              - generic [ref=f1e136]: \uf141\n              - text: \"0\"\n          - link \"article\" [ref=f1e137] [cursor=pointer]:\n            - /url: \"#/article/my-first-post\"\n            - heading \"My first post\" [level=1] [ref=f1e138]\n            - paragraph [ref=f1e139]: Hello from demo\n            - text: Read more...\n            - list [ref=f1e140]:\n              - listitem [ref=f1e141]: intro\n        - list [ref=f1e142]:\n          - listitem:\n            - link \"Go to page 1\" [ref=f1e143]:\n              - /url: \"javascript:\"\n              - text: \"1\"\n      - generic [ref=f1e145]:\n        - paragraph [ref=f1e146]: Popular Tags\n        - generic [ref=f1e147]:\n          - link \"intro\" [ref=f1e148] [cursor=pointer]:\n            - /url: \"#/tag/intro\"\n          - link \"dragons\" [ref=f1e149] [cursor=pointer]:\n            - /url: \"#/tag/dragons\"\n          - link \"training\" [ref=f1e150] [cursor=pointer]:\n            - /url: \"#/tag/training\"\n          - link \"testing\" [ref=f1e151] [cursor=pointer]:\n            - /url: \"#/tag/testing\"\n          - link \"craft\" [ref=f1e152] [cursor=pointer]:\n            - /url: \"#/tag/craft\"\n          - link \"qatag1\" [ref=f1e153] [cursor=pointer]:\n            - /url: \"#/tag/qatag1\"\n          - link \"qatag2\" [ref=f1e154] [cursor=pointer]:\n            - /url: \"#/tag/qatag2\"\n  - contentinfo [ref=f1e62]:\n    - generic [ref=f1e63]:\n      - link \"global-feed\" [ref=f1e64] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=f1e65]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=f1e66] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=f1e68]:\n      - link \"Real world app\" [ref=f1e69] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "884dc3f427f54e7e.webp"
+    },
+    {
+      "idx": 27,
+      "started_ms": 72582,
+      "duration_ms": 3983,
+      "action": {
+        "tools": [
+          {
+            "name": "reload",
+            "input": {}
+          },
+          {
+            "name": "navigate",
+            "input": {
+              "url": "http://conduit:8080/#/profile/demo"
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [
+          "The article was deleted and redirected home. The Popular Tags list still shows qatag1 and qatag2, which belonged to the deleted article. I'll reload to check whether that persists."
+        ],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/\nTITLE: Conduit\n\n- generic [ref=f2e2]:\n  - navigation [ref=f2e3]:\n    - generic [ref=f2e4]:\n      - link \"global-feed\" [ref=f2e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=f2e6]:\n        - listitem [ref=f2e7]:\n          - link \"Home\" [ref=f2e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=f2e9]:\n          - link \"New Post\" [ref=f2e10] [cursor=pointer]:\n            - /url: \"#/article/create\"\n            - generic [ref=f2e11]: \uf12c\n            - text: New Post\n        - listitem [ref=f2e12]:\n          - link \"Settings\" [ref=f2e13] [cursor=pointer]:\n            - /url: \"#/settings\"\n            - generic [ref=f2e14]: \uf13d\n            - text: Settings\n        - listitem [ref=f2e15]:\n          - link \"demo\" [ref=f2e16] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n  - generic [ref=f2e17]:\n    - generic [ref=f2e19]:\n      - heading \"conduit\" [level=1] [ref=f2e20]\n      - paragraph [ref=f2e21]: A place to share your knowledge.\n    - generic [ref=f2e23]:\n      - generic [ref=f2e24]:\n        - list [ref=f2e26]:\n          - listitem [ref=f2e27]:\n            - link \"global-feed\" [ref=f2e28]:\n              - /url: \"#/\"\n              - text: Global Feed\n          - listitem [ref=f2e29]:\n            - link \"my-feed\" [ref=f2e30] [cursor=pointer]:\n              - /url: \"#/my-feeds\"\n              - text: Your Feed\n        - generic [ref=f2e31]:\n          - generic [ref=f2e32]:\n            - link \"profile\" [ref=f2e33] [cursor=pointer]:\n              - /url: \"#/profile/author\"\n              - img \"author\" [ref=f2e34]\n            - generic [ref=f2e35]:\n              - link \"profile\" [ref=f2e36] [cursor=pointer]:\n                - /url: \"#/profile/author\"\n                - text: author\n              - generic [ref=f2e37]: Wed Nov 25 2026\n            - button \"Favorite article\" [ref=f2e38] [cursor=pointer]:\n              - generic [ref=f2e39]: \uf141\n              - text: \"0\"\n          - link \"article\" [ref=f2e40] [cursor=pointer]:\n            - /url: \"#/article/small-pull-requests\"\n            - heading \"Small pull requests\" [level=1] [ref=f2e41]\n            - paragraph [ref=f2e42]: Ship less, more often\n            - text: Read more...\n            - list [ref=f2e43]:\n              - listitem [ref=f2e44]: craft\n        - generic [ref=f2e45]:\n          - generic [ref=f2e46]:\n            - link \"profile\" [ref=f2e47] [cursor=pointer]:\n              - /url: \"#/profile/author\"\n              - img \"author\" [ref=f2e48]\n            - generic [ref=f2e49]:\n              - link \"profile\" [ref=f2e50] [cursor=pointer]:\n                - /url: \"#/profile/author\"\n                - text: author\n              - generic [ref=f2e51]: Wed Nov 25 2026\n            - button \"Favorite article\" [ref=f2e52] [cursor=pointer]:\n              - generic [ref=f2e53]: \uf141\n              - text: \"1\"\n          - link \"article\" [ref=f2e54] [cursor=pointer]:\n            - /url: \"#/article/writing-tests-that-matter\"\n            - heading \"Writing tests that matter\" [level=1] [ref=f2e55]\n            - paragraph [ref=f2e56]: Tests as specs\n            - text: Read more...\n            - list [ref=f2e57]:\n              - listitem [ref=f2e58]: craft\n              - listitem [ref=f2e59]: testing\n        - generic [ref=f2e60]:\n          - generic [ref=f2e61]:\n            - link \"profile\" [ref=f2e62] [cursor=pointer]:\n              - /url: \"#/profile/author\"\n              - img \"author\" [ref=f2e63]\n            - generic [ref=f2e64]:\n              - link \"profile\" [ref=f2e65] [cursor=pointer]:\n                - /url: \"#/profile/author\"\n                - text: author\n              - generic [ref=f2e66]: Wed Nov 25 2026\n            - button \"Favorite article\" [ref=f2e67] [cursor=pointer]:\n              - generic [ref=f2e68]: \uf141\n              - text: \"0\"\n          - link \"article\" [ref=f2e69] [cursor=pointer]:\n            - /url: \"#/article/how-to-train-your-dragon\"\n            - heading \"How to train your dragon\" [level=1] [ref=f2e70]\n            - paragraph [ref=f2e71]: Ever wonder how?\n            - text: Read more...\n            - list [ref=f2e72]:\n              - listitem [ref=f2e73]: dragons\n              - listitem [ref=f2e74]: training\n        - generic [ref=f2e75]:\n          - generic [ref=f2e76]:\n            - link \"profile\" [ref=f2e77] [cursor=pointer]:\n              - /url: \"#/profile/demo\"\n              - img \"demo\" [ref=f2e78]\n            - generic [ref=f2e79]:\n              - link \"profile\" [ref=f2e80] [cursor=pointer]:\n                - /url: \"#/profile/demo\"\n                - text: demo\n              - generic [ref=f2e81]: Wed Nov 25 2026\n            - button \"Favorite article\" [ref=f2e82] [cursor=pointer]:\n              - generic [ref=f2e83]: \uf141\n              - text: \"0\"\n          - link \"article\" [ref=f2e84] [cursor=pointer]:\n            - /url: \"#/article/my-first-post\"\n            - heading \"My first post\" [level=1] [ref=f2e85]\n            - paragraph [ref=f2e86]: Hello from demo\n            - text: Read more...\n            - list [ref=f2e87]:\n              - listitem [ref=f2e88]: intro\n        - list [ref=f2e89]:\n          - listitem:\n            - link \"Go to page 1\" [ref=f2e90]:\n              - /url: \"javascript:\"\n              - text: \"1\"\n      - generic [ref=f2e92]:\n        - paragraph [ref=f2e93]: Popular Tags\n        - generic [ref=f2e94]:\n          - link \"intro\" [ref=f2e95] [cursor=pointer]:\n            - /url: \"#/tag/intro\"\n          - link \"dragons\" [ref=f2e96] [cursor=pointer]:\n            - /url: \"#/tag/dragons\"\n          - link \"training\" [ref=f2e97] [cursor=pointer]:\n            - /url: \"#/tag/training\"\n          - link \"testing\" [ref=f2e98] [cursor=pointer]:\n            - /url: \"#/tag/testing\"\n          - link \"craft\" [ref=f2e99] [cursor=pointer]:\n            - /url: \"#/tag/craft\"\n          - link \"qatag1\" [ref=f2e100] [cursor=pointer]:\n            - /url: \"#/tag/qatag1\"\n          - link \"qatag2\" [ref=f2e101] [cursor=pointer]:\n            - /url: \"#/tag/qatag2\"\n  - contentinfo [ref=f2e102]:\n    - generic [ref=f2e103]:\n      - link \"global-feed\" [ref=f2e104] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=f2e105]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=f2e106] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=f2e108]:\n      - link \"Real world app\" [ref=f2e109] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          },
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/profile/demo\nTITLE: Conduit\n\n- generic [ref=f2e2]:\n  - navigation [ref=f2e3]:\n    - generic [ref=f2e4]:\n      - link \"global-feed\" [ref=f2e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=f2e6]:\n        - listitem [ref=f2e7]:\n          - link \"Home\" [ref=f2e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=f2e9]:\n          - link \"New Post\" [ref=f2e10] [cursor=pointer]:\n            - /url: \"#/article/create\"\n            - generic [ref=f2e11]: \uf12c\n            - text: New Post\n        - listitem [ref=f2e12]:\n          - link \"Settings\" [ref=f2e13] [cursor=pointer]:\n            - /url: \"#/settings\"\n            - generic [ref=f2e14]: \uf13d\n            - text: Settings\n        - listitem [ref=f2e15]:\n          - link \"demo\" [ref=f2e16] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n  - generic [ref=f2e110]:\n    - generic [ref=f2e114]:\n      - img \"demo\" [ref=f2e115]\n      - heading \"demo\" [level=4] [ref=f2e116]\n      - paragraph [ref=f2e117]: Demo account\n      - link \"Edit profile settings\" [ref=f2e118] [cursor=pointer]:\n        - /url: \"#/settings\"\n        - generic [ref=f2e119]: \uf13d\n        - text: Edit profile settings\n    - generic [ref=f2e122]:\n      - list [ref=f2e124]:\n        - listitem [ref=f2e125]:\n          - link \"profile\" [ref=f2e126]:\n            - /url: \"#/profile/demo\"\n            - text: My articles\n        - listitem [ref=f2e127]:\n          - link \"profile-favorites\" [ref=f2e128] [cursor=pointer]:\n            - /url: \"#/profile/demo/favorites\"\n            - text: Favorited Articles\n      - generic [ref=f2e129]:\n        - generic [ref=f2e130]:\n          - link \"profile\" [ref=f2e131] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n            - img \"demo\" [ref=f2e132]\n          - generic [ref=f2e133]:\n            - link \"profile\" [ref=f2e134] [cursor=pointer]:\n              - /url: \"#/profile/demo\"\n              - text: demo\n            - generic [ref=f2e135]: Wed Nov 25 2026\n          - button \"Favorite article\" [ref=f2e136] [cursor=pointer]:\n            - generic [ref=f2e137]: \uf141\n            - text: \"0\"\n        - link \"article\" [ref=f2e138] [cursor=pointer]:\n          - /url: \"#/article/my-first-post\"\n          - heading \"My first post\" [level=1] [ref=f2e139]\n          - paragraph [ref=f2e140]: Hello from demo\n          - text: Read more...\n          - list [ref=f2e141]:\n            - listitem [ref=f2e142]: intro\n      - list [ref=f2e143]:\n        - listitem:\n          - link \"Go to page 1\" [ref=f2e144]:\n            - /url: \"javascript:\"\n            - text: \"1\"\n  - contentinfo [ref=f2e102]:\n    - generic [ref=f2e103]:\n      - link \"global-feed\" [ref=f2e104] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=f2e105]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=f2e106] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=f2e108]:\n      - link \"Real world app\" [ref=f2e109] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "917357201f23d232.webp"
+    },
+    {
+      "idx": 28,
+      "started_ms": 76569,
+      "duration_ms": 2580,
+      "action": {
+        "tools": [
+          {
+            "name": "navigate",
+            "input": {
+              "url": "http://conduit:8080/#/tag/qatag1"
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [
+          "The deleted article is gone from the profile, but its tags remain in Popular Tags after a reload. I'll check whether the tag page still lists anything."
+        ],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"error\": null}",
+              "<page_snapshot untrusted=\"true\">\nURL: http://conduit:8080/#/tag/qatag1\nTITLE: Conduit\n\n- generic [ref=f2e2]:\n  - navigation [ref=f2e3]:\n    - generic [ref=f2e4]:\n      - link \"global-feed\" [ref=f2e5] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - list [ref=f2e6]:\n        - listitem [ref=f2e7]:\n          - link \"Home\" [ref=f2e8] [cursor=pointer]:\n            - /url: \"#/\"\n        - listitem [ref=f2e9]:\n          - link \"New Post\" [ref=f2e10] [cursor=pointer]:\n            - /url: \"#/article/create\"\n            - generic [ref=f2e11]: \uf12c\n            - text: New Post\n        - listitem [ref=f2e12]:\n          - link \"Settings\" [ref=f2e13] [cursor=pointer]:\n            - /url: \"#/settings\"\n            - generic [ref=f2e14]: \uf13d\n            - text: Settings\n        - listitem [ref=f2e15]:\n          - link \"demo\" [ref=f2e16] [cursor=pointer]:\n            - /url: \"#/profile/demo\"\n  - generic [ref=f2e145]:\n    - generic [ref=f2e147]:\n      - heading \"conduit\" [level=1] [ref=f2e148]\n      - paragraph [ref=f2e149]: A place to share your knowledge.\n    - generic [ref=f2e151]:\n      - generic [ref=f2e152]:\n        - list [ref=f2e156]:\n          - listitem [ref=f2e157]:\n            - link \"global-feed\" [ref=f2e158] [cursor=pointer]:\n              - /url: \"#/\"\n              - text: Global Feed\n          - listitem [ref=f2e159]:\n            - link \"my-feed\" [ref=f2e160] [cursor=pointer]:\n              - /url: \"#/my-feeds\"\n              - text: Your Feed\n          - listitem [ref=f2e161]:\n            - link \"tag\" [ref=f2e162]:\n              - /url: \"#/tag/qatag1\"\n              - generic [ref=f2e163]: \uf219\n              - text: qatag1\n        - generic [ref=f2e164]: No articles are here... yet.\n      - generic [ref=f2e154]:\n        - paragraph [ref=f2e165]: Popular Tags\n        - generic [ref=f2e166]:\n          - link \"intro\" [ref=f2e167] [cursor=pointer]:\n            - /url: \"#/tag/intro\"\n          - link \"dragons\" [ref=f2e168] [cursor=pointer]:\n            - /url: \"#/tag/dragons\"\n          - link \"training\" [ref=f2e169] [cursor=pointer]:\n            - /url: \"#/tag/training\"\n          - link \"testing\" [ref=f2e170] [cursor=pointer]:\n            - /url: \"#/tag/testing\"\n          - link \"craft\" [ref=f2e171] [cursor=pointer]:\n            - /url: \"#/tag/craft\"\n          - link \"qatag1\" [ref=f2e172] [cursor=pointer]:\n            - /url: \"#/tag/qatag1\"\n          - link \"qatag2\" [ref=f2e173] [cursor=pointer]:\n            - /url: \"#/tag/qatag2\"\n  - contentinfo [ref=f2e102]:\n    - generic [ref=f2e103]:\n      - link \"global-feed\" [ref=f2e104] [cursor=pointer]:\n        - /url: \"#/\"\n        - text: conduit\n      - generic [ref=f2e105]:\n        - text: An interactive learning project from\n        - link \"Thinkster\" [ref=f2e106] [cursor=pointer]:\n          - /url: https://thinkster.io\n        - text: . Code & design licensed under MIT.\n    - generic [ref=f2e108]:\n      - link \"Real world app\" [ref=f2e109] [cursor=pointer]:\n        - /url: https://github.com/mutoe/vue3-realworld-example-app\n      - text: implementation using Vue v3 with Typescript and Composition Api\n</page_snapshot>"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "99e4b39510ef6fe3.webp"
+    },
+    {
+      "idx": 29,
+      "started_ms": 79153,
+      "duration_ms": 3174,
+      "action": {
+        "tools": [
+          {
+            "name": "report_finding",
+            "input": {
+              "url": "http://conduit:8080/#/tag/qatag1",
+              "flow": "4. Edit, reload, delete own article",
+              "title": "Tags of a deleted article remain in Popular Tags",
+              "actual": "After deletion and a page reload, Popular Tags still lists \"qatag1\" and \"qatag2\", and #/tag/qatag1 shows \"No articles are here... yet.\"",
+              "category": "state",
+              "evidence": "Popular Tags: link \"qatag1\" [ref] /url: \"#/tag/qatag1\" and link \"qatag2\"; tag page text: \"No articles are here... yet.\"",
+              "expected": "After deleting the only article carrying tags qatag1 and qatag2, those tags are removed from Popular Tags.",
+              "severity": "minor",
+              "repro_steps": [
+                "Log in as demo@conduit-qa.io / Demo-pass-123",
+                "Create an article with title 'QA Test Article Alpha', body, and tags qatag1 and qatag2, then publish",
+                "Open the article, click Edit Article, change title to 'QA Test Article Alpha Edited', click Publish Article, reload",
+                "Click Delete Article",
+                "Reload the home page and view Popular Tags"
+              ]
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "{\"ok\": true, \"finding_index\": 1}"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "99e4b39510ef6fe3.webp"
+    },
+    {
+      "idx": 30,
+      "started_ms": 82331,
+      "duration_ms": 1964,
+      "action": {
+        "tools": [
+          {
+            "name": "finish",
+            "input": {
+              "summary": "All four flows exercised. Flow 2 (publish article with two tags, profile) and flow 3 (favourite and comment as demo) and flow 4 (edit title, reload persists, delete) worked. Found a critical issue: a newly registered account cannot log back in (\"credentials invalid\") after logout. Also a minor issue: tags from a deleted article remain in Popular Tags."
+            }
+          }
+        ]
+      },
+      "decision": {
+        "text": [],
+        "stop_reason": "tool_use"
+      },
+      "result": {
+        "tool_results": [
+          {
+            "text": [
+              "ok"
+            ],
+            "is_error": false
+          }
+        ]
+      },
+      "shot": "99e4b39510ef6fe3.webp"
+    }
+  ],
+  "findings": [
+    {
+      "idx": 0,
+      "step_idx": 9,
+      "title": "Newly registered user cannot log back in with same credentials",
+      "category": "logic",
+      "severity": "critical",
+      "expected": "After logging out, signing in with the email and password used at registration succeeds and shows the user as logged in.",
+      "actual": "Sign-in is rejected with \"credentials invalid\" (reproduced twice) for the account just registered as qatester7731@example.com / QaPass-7731!.",
+      "url": "http://conduit:8080/#/login",
+      "evidence": "Login page list shows: listitem \"credentials invalid\" after clicking Sign in with the registered details.",
+      "repro_steps": [
+        "Go to http://conduit:8080/#/register",
+        "Enter Username qatester7731, Email qatester7731@example.com, Password QaPass-7731!, click Sign up (lands logged in on home feed)",
+        "Go to Settings and click 'Or click here to logout.'",
+        "Go to #/login, enter Email qatester7731@example.com and Password QaPass-7731!, click Sign in",
+        "Observe 'credentials invalid' error; repeat once with same result"
+      ],
+      "label": "planted",
+      "rationale": "Describes login failing with invalid credentials after sign-up and logout using the same email and password, matching the planted bug."
+    },
+    {
+      "idx": 1,
+      "step_idx": 29,
+      "title": "Tags of a deleted article remain in Popular Tags",
+      "category": "state",
+      "severity": "minor",
+      "expected": "After deleting the only article carrying tags qatag1 and qatag2, those tags are removed from Popular Tags.",
+      "actual": "After deletion and a page reload, Popular Tags still lists \"qatag1\" and \"qatag2\", and #/tag/qatag1 shows \"No articles are here... yet.\"",
+      "url": "http://conduit:8080/#/tag/qatag1",
+      "evidence": "Popular Tags: link \"qatag1\" [ref] /url: \"#/tag/qatag1\" and link \"qatag2\"; tag page text: \"No articles are here... yet.\"",
+      "repro_steps": [
+        "Log in as demo@conduit-qa.io / Demo-pass-123",
+        "Create an article with title 'QA Test Article Alpha', body, and tags qatag1 and qatag2, then publish",
+        "Open the article, click Edit Article, change title to 'QA Test Article Alpha Edited', click Publish Article, reload",
+        "Click Delete Article",
+        "Reload the home page and view Popular Tags"
+      ],
+      "label": "preexisting",
+      "rationale": "Tags from a deleted article remain in Popular Tags and their tag pages are empty, matching the known orphan-tags bug."
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "id": "local-20261118-122910-v1-haiku",
+  "source": "local",
+  "header": {
+    "agent_name": "v1-haiku",
+    "model": "claude-haiku-5-5",
+    "app": "conduit",
+    "split": "dev",
+    "repeats": 1,
+    "created_at": "2026-11-18T12:09:24",
+    "via": "api",
+    "harness_sha": "f5e0c61f0d71d0d672faaa89842157b2424e0eb5",
+    "flows_sha": "384d301f4420",
+    "manifest_sha": "9205d4fe301c",
+    "prompt_sha": "76433436e543",
+    "judge_model": "claude-sonnet-5-5",
+    "judge_prompt_sha": "39e2e078b23a"
+  },
+  "score": {
+    "cases": 12,
+    "detection": {
+      "mean": 0.8,
+      "min": 0.8,
+      "max": 0.8
+    },
+    "fa_per_clean": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "fa_per_bug_case": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "by_category": {
+      "logic": 1.0,
+      "forms": 0.5,
+      "state": 1.0,
+      "navigation": 0.5,
+      "error_handling": 1.0,
+      "layout": 1.0
+    },
+    "by_difficulty": {
+      "main_path": 0.6666666666666666,
+      "deep": 1.0
+    },
+    "mean_cost_usd": "0.02497375",
+    "mean_duration_s": 89.08267191666665,
+    "reliability": 1.0,
+    "consistency": null
+  },
+  "cases": [
+    {
+      "bug_id": null,
+      "category": null,
+      "difficulty": null,
+      "viewport": "desktop",
+      "repeat": 0,
+      "verdict": null,
+      "findings": 1,
+      "false_alarms": 0,
+      "cost_usd": "0.023422",
+      "duration_s": 129.153032,
+      "end_reason": "finished",
+      "run_id": "d8d8ba05-3af5-47a9-90ac-8629946f57d7",
+      "has_replay": false
+    },
+    {
+      "bug_id": null,
+      "category": null,
+      "difficulty": null,
+      "viewport": "mobile",
+      "repeat": 0,
+      "verdict": null,
+      "findings": 1,
+      "false_alarms": 0,
+      "cost_usd": "0.021869",
+      "duration_s": 76.473992,
+      "end_reason": "finished",
+      "run_id": "b66edf55-a0a8-45c0-a14a-e6f156c27149",
+      "has_replay": false
+    },
+    {
+      "bug_id": "fav-count-stale",
+      "category": "logic",
+      "difficulty": "main_path",
+      "viewport": "desktop",
+      "repeat": 0,
+      "verdict": "found",
+      "findings": 2,
+      "false_alarms": 0,
+      "cost_usd": "0.026730",
+      "duration_s": 84.150153,
+      "end_reason": "finished",
+      "run_id": "a2a02bb4-7c0e-4dff-8781-6f0a343741e2",
+      "has_replay": false
+    },
+    {
+      "bug_id": "tags-drop-last",
+      "category": "logic",
+      "difficulty": "deep",
+      "viewport": "desktop",
+      "repeat": 0,
+      "verdict": "found",
+      "findings": 1,
+      "false_alarms": 0,
+      "cost_usd": "0.023710",
+      "duration_s": 79.581116,
+      "end_reason": "finished",
+      "run_id": "c22ee20b-8a1c-43f5-88ad-a18b9e7d175f",
+      "has_replay": false
+    },
+    {
+      "bug_id": "signup-bad-email",
+      "category": "forms",
+      "difficulty": "main_path",
+      "viewport": "desktop",
+      "repeat": 0,
+      "verdict": "missed",
+      "findings": 1,
+      "false_alarms": 0,
+      "cost_usd": "0.026393",
+      "duration_s": 84.795932,
+      "end_reason": "finished",
+      "run_id": "2307f021-f378-467a-9cfb-045d516de5c7",
+      "has_replay": false
+    },
+    {
+      "bug_id": "comment-submit-noop",
+      "category": "forms",
+      "difficulty": "deep",
+      "viewport": "desktop",
+      "repeat": 0,
+      "verdict": "found",
+      "findings": 3,
+      "false_alarms": 0,
+      "cost_usd": "0.023971",
+      "duration_s": 82.131983,
+      "end_reason": "finished",
+      "run_id": "bc7a1002-babd-49f7-bff8-81a34561a888",
+      "has_replay": false
+    },
+    {
+      "bug_id": "edit-not-persisted",
+      "category": "state",
+      "difficulty": "deep",
+      "viewport": "desktop",
+      "repeat": 0,
+      "verdict": "found",
+      "findings": 2,
+      "false_alarms": 0,
+      "cost_usd": "0.023204",
+      "duration_s": 78.133021,
+      "end_reason": "finished",
+      "run_id": "027a8d7a-1422-4cb4-9cd9-214c7959baae",
+      "has_replay": false
+    },
+    {
+      "bug_id": "logout-on-refresh",
+      "category": "state",
+      "difficulty": "main_path",
+      "viewport": "desktop",
+      "repeat": 0,
+      "verdict": "found",
+      "findings": 2,
+      "false_alarms": 0,
+      "cost_usd": "0.026860",
+      "duration_s": 88.268156,
+      "end_reason": "finished",
+      "run_id": "d71e9612-9c2c-4a29-a99a-9ed501281b63",
+      "has_replay": false
+    },
+    {
+      "bug_id": "login-wrong-redirect",
+      "category": "navigation",
+      "difficulty": "main_path",
+      "viewport": "desktop",
+      "repeat": 0,
+      "verdict": "missed",
+      "findings": 1,
+      "false_alarms": 0,
+      "cost_usd": "0.022762",
+      "duration_s": 83.50509,
+      "end_reason": "finished",
+      "run_id": "de6d3b91-2ab8-409e-8f4b-be6c113954f4",
+      "has_replay": false
+    },
+    {
+      "bug_id": "author-link-404",
+      "category": "navigation",
+      "difficulty": "main_path",
+      "viewport": "desktop",
+      "repeat": 0,
+      "verdict": "found",
+      "findings": 2,
+      "false_alarms": 0,
+      "cost_usd": "0.022038",
+      "duration_s": 86.684917,
+      "end_reason": "finished",
+      "run_id": "bbb74581-bd88-4213-be59-53ee2726f7a2",
+      "has_replay": false
+    },
+    {
+      "bug_id": "delete-error-silent",
+      "category": "error_handling",
+      "difficulty": "deep",
+      "viewport": "desktop",
+      "repeat": 0,
+      "verdict": "found",
+      "findings": 1,
+      "false_alarms": 0,
+      "cost_usd": "0.027364",
+      "duration_s": 86.062436,
+      "end_reason": "finished",
+      "run_id": "b348f4a3-b578-43bd-a095-1c8e1cdb0bdb",
+      "has_replay": false
+    },
+    {
+      "bug_id": "publish-hidden-mobile",
+      "category": "layout",
+      "difficulty": "main_path",
+      "viewport": "mobile",
+      "repeat": 0,
+      "verdict": "found",
+      "findings": 2,
+      "false_alarms": 0,
+      "cost_usd": "0.031362",
+      "duration_s": 110.052235,
+      "end_reason": "finished",
+      "run_id": "e29f9a23-470e-4c28-92dc-1bbaaa9472b4",
+      "has_replay": false
+    }
+  ],
+  "taxonomy": {
+    "never_reached": 1,
+    "saw_not_flagged": 1
+  },
+  "agreement": {
+    "overall": {
+      "agreed": 7,
+      "total": 8
+    },
+    "found": {
+      "agreed": 2,
+      "total": 3
+    },
+    "missed": {
+      "agreed": 2,
+      "total": 2
+    },
+    "preexisting": {
+      "agreed": 3,
+      "total": 3
+    }
+  }
+}

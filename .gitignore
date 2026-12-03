@@ -1,0 +1,17 @@
+out/
+.env
+.venv/
+__pycache__/
+.superpowers/
+.pytest_cache/
+.ruff_cache/
+*PRD*.md
+infra/.terraform/
+*.tfstate*
+infra/*.tfvars
+infra/tfplan*
+.env.*
+!.env.example
+!infra/*.tfvars.example
+.claude/
+docs/

@@ -1,0 +1,8 @@
+services:
+  dashboard:
+    build: .
+    container_name: dashboard
+    ports:
+      - "127.0.0.1:8082:8080"
+    environment:
+      QA_BUG: ${QA_BUG:-}

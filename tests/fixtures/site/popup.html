@@ -1,0 +1,6 @@
+<!doctype html><title>Popup</title>
+<a href="#" id="blank">Open tab</a>
+<button onclick="window.open('http://localhost:' + location.port + '/index.html')">Open window</button>
+<button onclick="const ws = new WebSocket('ws://localhost:' + location.port + '/'); ws.onclose = () => { document.getElementById('ws').textContent = 'ws closed' }">Open socket</button>
+<p id="ws">ws idle</p>
+<script>document.getElementById('blank').href = 'http://localhost:' + location.port + '/index.html'; document.getElementById('blank').target = '_blank'</script>

@@ -1,0 +1,9 @@
+limits:
+  max_steps: 80
+  max_seconds: 900
+  max_cost_usd: 2.00
+flows:
+  f1: Sign up as a new user with a unique email address, log out, then log back in with the same details.
+  f2: Log in as demo@conduit-qa.io with password Demo-pass-123. Write and publish a new article with a title, a body and two tags, then go to your profile.
+  f3: Log in as demo@conduit-qa.io with password Demo-pass-123. Read an article written by author, favourite it, and leave a comment on it.
+  f4: Log in as demo@conduit-qa.io with password Demo-pass-123. Change the title of one of your own articles, reload the page, then delete that article.

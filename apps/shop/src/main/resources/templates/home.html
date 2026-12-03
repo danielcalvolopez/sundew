@@ -1,0 +1,31 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <div th:replace="/fragments/header :: header"/>
+</head>
+
+<body>
+
+<div th:replace="/fragments/header :: navbar"/>
+
+<div class="container">
+
+    <form th:action="@{/home}" method="get" class="form-inline" role="search" style="margin-bottom:20px">
+        <label for="q" class="sr-only">Search products</label>
+        <input type="text" id="q" name="q" th:value="${@qaBug.on('t01')} ? '' : ${q}" class="form-control" placeholder="Search products"/>
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    <p th:if="${products.totalElements == 0}">No products match your search.</p>
+
+    <div th:replace="/fragments/products :: products"/>
+
+    <div th:replace="/fragments/pagination :: pagination(URLparameter='/home')"/>
+
+</div>
+
+<div th:replace="/fragments/footer :: footer"/>
+
+</body>
+</html>

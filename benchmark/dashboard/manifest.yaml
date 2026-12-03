@@ -1,0 +1,179 @@
+app: dashboard
+repo_url: https://github.com/flask-admin/flask-admin
+commit_sha: 861ba3806b47b28715ee3c394cf3d901d4e592b4
+host_url: http://localhost:8082
+sandbox_url: http://dashboard:8080
+ready_paths: ["/admin/", "/admin/user/"]
+bugs:
+  - id: search-count-inflated
+    flag: search-count-inflated
+    category: logic
+    difficulty: main_path
+    location: Flask-Admin's list count with a search over tags.name, a post is counted once per tag (upstream)
+    trigger: Open the Post list and search for Harry.
+    symptom: The tab reads "List (2)" but only one post is listed. Any search term over-counts; without a search the count is right.
+    reached_by: f2
+    split: test
+    kind: preexisting
+  - id: row-delete-no-confirm
+    flag: row-delete-no-confirm
+    category: forms
+    difficulty: main_path
+    location: admin/templates/admin/model/row_actions.html (Sundew's week 2 change, upstream asks confirm())
+    trigger: On the Post list, click a row's trash icon.
+    symptom: The post is deleted at once with no confirmation step; the page shows "Record was successfully deleted."
+    reached_by: f2
+    split: test
+    kind: preexisting
+  - id: last-name-filter-no-validation
+    flag: last-name-filter-no-validation
+    category: forms
+    difficulty: deep
+    location: Flask-Admin's free-text "equals" filter on Last Name (upstream)
+    trigger: On the User list, add the Last Name "equals" filter with the value 12345 and apply it.
+    symptom: No validation message; the table shows "There are no items in the table."
+    reached_by: f4
+    split: test
+    kind: preexisting
+  - id: t01
+    flag: t01
+    category: logic
+    difficulty: main_path
+    location: UserAdmin.get_list, sort direction
+    trigger: "On the User list, search for Clarke, then click the First Name header once."
+    symptom: "The rows come out Z to A (Lily, Emily, Ava) after one click, the wrong direction for a first click."
+    reached_by: f3
+    split: test
+    kind: planted
+  - id: t02
+    flag: t02
+    category: logic
+    difficulty: main_path
+    location: UserAdmin.get_list, search results
+    trigger: "On the User list, search for Clarke."
+    symptom: "The tab reads \"List (3)\" but only two users are listed."
+    reached_by: f3
+    split: test
+    kind: planted
+  - id: t03
+    flag: t03
+    category: forms
+    difficulty: main_path
+    location: TagAdmin.on_model_change, create
+    trigger: "Create a tag named Teal."
+    symptom: "The tag is saved as \"teal\" in lower case."
+    reached_by: f1
+    split: test
+    kind: planted
+  - id: t04
+    flag: t04
+    category: state
+    difficulty: deep
+    location: TagAdmin.on_model_change, edit
+    trigger: "Create the tag Teal, then edit it and rename it to Turquoise."
+    symptom: "The page reports the save as successful but the tag keeps its old name."
+    reached_by: f1
+    split: test
+    kind: planted
+  - id: t05
+    flag: t05
+    category: navigation
+    difficulty: main_path
+    location: TagAdmin.get_save_return_url, create
+    trigger: "Create a tag and save it."
+    symptom: "After saving, the Post list opens instead of the Tag list."
+    reached_by: f1
+    split: test
+    kind: planted
+  - id: t06
+    flag: t06
+    category: error_handling
+    difficulty: deep
+    location: FLASK_ADMIN_RAISE_ON_INTEGRITY_ERROR, duplicate tag name
+    trigger: "Create a tag with a name that already exists, such as RED."
+    symptom: "An \"Internal Server Error\" page replaces the form's error message."
+    reached_by: f1
+    split: test
+    kind: planted
+  - id: t07
+    flag: t07
+    category: state
+    difficulty: main_path
+    location: UserAdmin.get_list, search kept on sort
+    trigger: "On the User list, search for Clarke, then click a column header to sort."
+    symptom: "The search is dropped: the table lists all users, five on the first page, though the search box still says Clarke."
+    reached_by: f3
+    split: test
+    kind: planted
+  - id: t08
+    flag: t08
+    category: forms
+    difficulty: main_path
+    location: UserAdmin.on_model_change, edit
+    trigger: "Filter the User list to last name Taylor, edit that user and change the first name to Sophia."
+    symptom: "The last name changes to Sophia as well, so the user is no longer Taylor."
+    reached_by: f4
+    split: test
+    kind: planted
+  - id: t09
+    flag: t09
+    category: state
+    difficulty: deep
+    location: PostAdmin.on_model_delete
+    trigger: "Search the Post list for Harry and delete the post, then open the Tag list."
+    symptom: "Tags are missing from the Tag list: deleting the post also deleted the tags attached to it."
+    reached_by: f2
+    split: test
+    kind: planted
+  - id: t10
+    flag: t10
+    category: navigation
+    difficulty: deep
+    location: UserAdmin.get_save_return_url, edit
+    trigger: "Filter the User list to last name Taylor, edit that user and save."
+    symptom: "After saving, the User list is back to unfiltered; the Taylor filter is gone."
+    reached_by: f4
+    split: test
+    kind: planted
+  - id: t11
+    flag: t11
+    category: layout
+    difficulty: main_path
+    location: app.after_request style injection, row action icons
+    trigger: "At a 390px wide screen, open the Tag list."
+    symptom: "The edit and delete icons of every row sit off the left edge of the screen and cannot be tapped."
+    reached_by: f1
+    viewport: mobile
+    split: test
+    kind: planted
+  - id: t12
+    flag: t12
+    category: layout
+    difficulty: deep
+    location: app.after_request style injection, edit form buttons
+    trigger: "At a 390px wide screen, filter the User list to Taylor and open that user's edit page."
+    symptom: "The Save button is pushed past the right edge of the screen."
+    reached_by: f4
+    viewport: mobile
+    split: test
+    kind: planted
+  - id: t13
+    flag: t13
+    category: logic
+    difficulty: main_path
+    location: PostAdmin.delete_model
+    trigger: "Search the Post list for Harry and delete the post that comes up."
+    symptom: "The success message appears but Harry's post is still there; another user's post was deleted."
+    reached_by: f2
+    split: test
+    kind: planted
+  - id: t14
+    flag: t14
+    category: error_handling
+    difficulty: main_path
+    location: TagAdmin.update_model
+    trigger: "Edit a tag and rename it."
+    symptom: "The edit page shows \"Failed to update record\" although the new name was saved."
+    reached_by: f1
+    split: test
+    kind: planted

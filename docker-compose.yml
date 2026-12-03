@@ -1,0 +1,67 @@
+# Infrastructure for Sundew. Demo apps run from their own compose files (apps/<app>/), started by the
+# benchmark runner one variant at a time.
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: qa
+      POSTGRES_PASSWORD: qa
+      POSTGRES_DB: qa
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qa"]
+      interval: 2s
+      retries: 30
+
+  elasticmq:
+    image: softwaremill/elasticmq-native
+    ports:
+      - "127.0.0.1:9324:9324"
+    volumes:
+      - ./docker/elasticmq.conf:/opt/elasticmq.conf:ro
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/app.Dockerfile
+      args:
+        GIT_SHA: ${GIT_SHA:-unknown}
+    image: sundew-qa
+    command: ["uvicorn", "qa.api.app:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      QA_API_KEY: ${QA_API_KEY}
+      DATABASE_URL: postgresql://qa:qa@postgres:5432/qa
+      SQS_ENDPOINT: http://elasticmq:9324
+      SQS_QUEUE_URL: http://elasticmq:9324/000000000000/runs
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      elasticmq:
+        condition: service_started
+
+  worker:
+    image: sundew-qa
+    command: ["python", "-m", "qa.worker.main"]
+    restart: unless-stopped
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      DATABASE_URL: postgresql://qa:qa@postgres:5432/qa
+      SQS_ENDPOINT: http://elasticmq:9324
+      SQS_QUEUE_URL: http://elasticmq:9324/000000000000/runs
+      QA_LOCAL_STORAGE: /app/out/storage
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock  # ponytail: local only; AWS uses ecs:RunTask
+      - ./out/storage:/app/out/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+      elasticmq:
+        condition: service_started
+
+volumes:
+  pgdata:

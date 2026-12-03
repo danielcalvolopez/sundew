@@ -1,0 +1,252 @@
+app: shop
+repo_url: https://github.com/reljicd/spring-boot-shopping-cart
+commit_sha: c57d356844ccb71b18fa0b6a4f6cf7b947ce7684
+host_url: http://localhost:8081
+sandbox_url: http://shop:8080
+task_url: http://localhost:8080
+ready_paths: ["/home", "/login"]
+bugs:
+  # Pre-existing bugs, found by v1/v2 on clean runs, reproduced by hand and confirmed by the user on 2026-11-19.
+  - id: cart-emptied-on-sign-out
+    flag: cart-emptied-on-sign-out
+    category: state
+    difficulty: main_path
+    location: ShoppingCartServiceImpl, session-scoped basket (upstream)
+    trigger: Add a product to the cart, sign out, then log in again as the same user and open the cart.
+    symptom: The cart is empty (Total 0). The basket belongs to the login session, not the account.
+    reached_by: f3
+    split: dev
+    kind: preexisting
+  - id: payment-page-no-line-items
+    flag: payment-page-no-line-items
+    category: logic
+    difficulty: main_path
+    location: templates/payment.html (Sundew's payment step)
+    trigger: Put a product in the cart, open the cart and click Checkout.
+    symptom: The payment page shows only the total and the card form, not the items being paid for.
+    reached_by: f4
+    split: dev
+    kind: preexisting
+  - id: no-order-record
+    flag: no-order-record
+    category: logic
+    difficulty: main_path
+    location: ShoppingCartServiceImpl.checkout, no order is stored (upstream)
+    trigger: Buy a product and pay successfully.
+    symptom: The confirmation says only "Payment accepted. Thank you for your order!", with no item or order number, and there is no order history.
+    reached_by: f4
+    split: dev
+    kind: preexisting
+  - id: search-case-sensitive
+    flag: search-case-sensitive
+    category: logic
+    difficulty: main_path
+    location: ProductServiceImpl.findProductsByNamePageable, case-sensitive repository query
+    trigger: "Search for \"watch\"."
+    symptom: "No products are found. Only \"Watch\" with a capital W matches."
+    reached_by: f2
+    split: dev
+    kind: planted
+  - id: cart-remove-wrong-item
+    flag: cart-remove-wrong-item
+    category: logic
+    difficulty: main_path
+    location: ShoppingCartServiceImpl.removeProduct
+    trigger: "With Bottle and Shampoo in the cart, remove Shampoo."
+    symptom: "Bottle is removed and Shampoo stays."
+    reached_by: f3
+    split: dev
+    kind: planted
+  - id: cart-total-stale-after-remove
+    flag: cart-total-stale-after-remove
+    category: logic
+    difficulty: deep
+    location: ShoppingCartServiceImpl.getTotal
+    trigger: "Remove one of two products from the cart."
+    symptom: "The total still includes the removed product's price."
+    reached_by: f3
+    split: dev
+    kind: planted
+  - id: checkout-rejects-spaced-card
+    flag: checkout-rejects-spaced-card
+    category: forms
+    difficulty: main_path
+    location: ShoppingCartController.checkout
+    trigger: "Pay with 4242 4242 4242 4242."
+    symptom: "\"Card number must have 12 to 19 digits.\", although the number is valid."
+    reached_by: f4
+    split: dev
+    kind: planted
+  - id: checkout-accepts-past-expiry
+    flag: checkout-accepts-past-expiry
+    category: forms
+    difficulty: deep
+    location: ShoppingCartController.checkout
+    trigger: "Pay with an expiry date in the past, such as 01/20."
+    symptom: "Payment is accepted."
+    reached_by: f4
+    split: dev
+    kind: planted
+  - id: stock-not-decremented
+    flag: stock-not-decremented
+    category: state
+    difficulty: deep
+    location: ShoppingCartServiceImpl.checkout
+    trigger: "Buy a Mobile Phone, then look at its In Stock on the product list."
+    symptom: "Stock still shows 700."
+    reached_by: f4
+    split: dev
+    kind: planted
+  - id: cart-kept-after-payment
+    flag: cart-kept-after-payment
+    category: state
+    difficulty: main_path
+    location: ShoppingCartServiceImpl.checkout
+    trigger: "Pay successfully, then open the cart."
+    symptom: "\"Payment accepted\", but the cart still holds the items."
+    reached_by: f4
+    split: dev
+    kind: planted
+  - id: cart-link-error
+    flag: cart-link-error
+    category: navigation
+    difficulty: main_path
+    location: templates/fragments/header.html
+    trigger: "Click \"Shopping Cart\" in the navbar."
+    symptom: "An error page opens instead of the cart."
+    reached_by: f3
+    split: dev
+    kind: planted
+  - id: register-short-password-500
+    flag: register-short-password-500
+    category: error_handling
+    difficulty: deep
+    location: RegistrationController.createNewUser
+    trigger: "Register with a password shorter than 5 characters."
+    symptom: "A raw server error page instead of the \"at least 5 characters\" message."
+    reached_by: f1
+    split: dev
+    kind: planted
+  - id: cart-remove-hidden-mobile
+    flag: cart-remove-hidden-mobile
+    category: layout
+    difficulty: main_path
+    viewport: mobile
+    location: templates/shoppingCart.html, static/css/main.css
+    trigger: "On a phone-width screen, open a cart with items."
+    symptom: "The Remove buttons are off-screen and can't be reached."
+    reached_by: f3
+    split: dev
+    kind: planted
+  # Found by v1-v3 on Task 9's dev runs, reproduced by hand and confirmed by the user on 2026-11-20.
+  - id: registration-no-heading
+    flag: registration-no-heading
+    category: navigation
+    difficulty: main_path
+    location: templates/registration.html (upstream)
+    trigger: Open the registration page.
+    symptom: The page has no heading or title naming it; it shows only the form fields and the Register button.
+    reached_by: f1
+    split: dev
+    kind: preexisting
+  - id: no-product-images
+    flag: no-product-images
+    category: logic
+    difficulty: main_path
+    location: templates/fragments/products.html, products have no image (upstream)
+    trigger: Look at the product list or a search result.
+    symptom: No product has a picture; each shows only its name, description, price and stock.
+    reached_by: f2
+    split: dev
+    kind: preexisting
+  - id: cart-links-csrf
+    flag: cart-links-csrf
+    category: state
+    difficulty: deep
+    location: ShoppingCartController addProduct/removeProduct are GET mappings (upstream)
+    trigger: Look at how Buy and Remove work.
+    symptom: Buy and Remove are plain GET links, so another site can trigger them in a logged-in browser and change the cart (CSRF).
+    reached_by: f3
+    split: dev
+    kind: preexisting
+  - id: unknown-url-login-then-404
+    flag: unknown-url-login-then-404
+    category: navigation
+    difficulty: main_path
+    location: SpringSecurityConfig, anyRequest().authenticated() saves unknown URLs as the post-login target (upstream)
+    trigger: While logged out, open an address that doesn't exist (such as /register), then log in on the login page it sends you to.
+    symptom: Instead of "page not found" straight away, the shop asks you to log in, then lands on a "404 - Page does not exist" page after a successful login.
+    reached_by: f1
+    split: dev
+    kind: preexisting
+  - id: empty-search-out-of-bounds
+    flag: empty-search-out-of-bounds
+    category: error_handling
+    difficulty: main_path
+    location: templates/fragments/pagination.html, pager.indexOutOfBounds() is true on an empty result (upstream)
+    trigger: Search for something no product matches, such as "xyz".
+    symptom: Under "No products match your search." the page also shows the error "Page is out of bounds. Go back to Home.", though nothing went wrong.
+    reached_by: f2
+    split: dev
+    kind: preexisting
+  # Test split: planted after v3 was frozen. Never read these while tuning the agent.
+  - id: t01
+    flag: t01
+    category: forms
+    difficulty: main_path
+    location: templates/home.html, search box value
+    trigger: "Search for \"watch\"."
+    symptom: "The search box is emptied after the search instead of keeping the query."
+    reached_by: f2
+    split: test
+    kind: planted
+  - id: t02
+    flag: t02
+    category: state
+    difficulty: main_path
+    location: ShoppingCartServiceImpl.addProduct
+    trigger: "Add a Bottle, then add a Shampoo."
+    symptom: "Adding a second, different product raises the first product's quantity to 2."
+    reached_by: f3
+    split: test
+    kind: planted
+  - id: t03
+    flag: t03
+    category: state
+    difficulty: deep
+    location: templates/shoppingCart.html, heading
+    trigger: "Pay for a product successfully."
+    symptom: "On the page shown after payment, the heading loses the user's name and reads \"'s Shopping Cart\"."
+    reached_by: f4
+    split: test
+    kind: planted
+  - id: t04
+    flag: t04
+    category: error_handling
+    difficulty: deep
+    location: templates/login.html, error alert
+    trigger: "Log in with a wrong password."
+    symptom: "The login page reloads with no message saying the login failed."
+    reached_by: f2
+    split: test
+    kind: planted
+  - id: t05
+    flag: t05
+    category: navigation
+    difficulty: main_path
+    location: templates/fragments/header.html, navbar Login link
+    trigger: "Click \"Login\" in the navbar while signed out."
+    symptom: "It opens the registration page instead of the login page."
+    reached_by: f1
+    split: test
+    kind: planted
+  - id: t06
+    flag: t06
+    category: logic
+    difficulty: deep
+    location: ShoppingCartController.payment
+    trigger: "Open the cart, click Checkout and compare the totals."
+    symptom: "The payment page total is higher than the cart total."
+    reached_by: f4
+    split: test
+    kind: planted

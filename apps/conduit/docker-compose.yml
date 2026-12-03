@@ -1,0 +1,23 @@
+services:
+  conduit:
+    build:
+      context: .
+      dockerfile: frontend.Dockerfile
+    container_name: conduit
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      QA_BUG: ${QA_BUG:-}
+      NGINX_ENVSUBST_FILTER: QA_BUG
+    depends_on:
+      - conduit-api
+
+  conduit-api:
+    build: ./backend
+    container_name: conduit-api
+    entrypoint: ["/app/entrypoint.sh"]
+    environment:
+      DEBUG: "True"
+      QA_BUG: ${QA_BUG:-}
+    volumes:
+      - ./seed.py:/seed.py:ro

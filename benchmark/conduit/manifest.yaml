@@ -1,0 +1,204 @@
+app: conduit
+repo_url: https://github.com/c4ffein/realworld-django-ninja + https://github.com/mutoe/vue3-realworld-example-app
+commit_sha: 87dd078c883a046f5ff20269df2fb004d8b5f83f + 741c215ef0f674f90fcb03c5493a1b3a3a7f1b03
+host_url: http://localhost:8080
+sandbox_url: http://conduit:8080
+ready_paths: ["/", "/api/tags"]
+bugs:
+  - id: fav-count-stale
+    flag: fav-count-stale
+    category: logic
+    difficulty: main_path
+    location: frontend/src/composable/use-favorite-article.ts
+    trigger: Click "Favorite Article" on any article while logged in.
+    symptom: The button switches to Unfavorite but the favourite count next to it does not change.
+    reached_by: f3
+    split: dev
+  - id: tags-drop-last
+    flag: tags-drop-last
+    category: logic
+    difficulty: deep
+    location: backend/apps/articles/api.py create_article
+    trigger: Publish a new article with two or more tags.
+    symptom: The last tag entered is missing on the published article and in the profile listing.
+    reached_by: f2
+    split: dev
+  - id: signup-bad-email
+    flag: signup-bad-email
+    category: forms
+    difficulty: main_path
+    location: frontend/src/pages/Register.vue + backend/apps/accounts/schemas.py valid_email
+    trigger: Sign up with an email address that has no @ or domain, such as not-an-email.
+    symptom: Sign-up accepts an invalid email address and creates the account.
+    reached_by: f1
+    split: dev
+  - id: comment-submit-noop
+    flag: comment-submit-noop
+    category: forms
+    difficulty: deep
+    location: frontend/src/components/ArticleDetailCommentsForm.vue
+    trigger: Write a comment on an article and press Post Comment.
+    symptom: The comment box clears but the comment never appears and is not saved.
+    reached_by: f3
+    split: dev
+  - id: edit-not-persisted
+    flag: edit-not-persisted
+    category: state
+    difficulty: deep
+    location: backend/apps/articles/api.py update
+    trigger: Edit one of your articles, change the title and publish.
+    symptom: Saving appears to succeed but the article still shows the old title; the change is silently lost.
+    reached_by: f4
+    split: dev
+  - id: logout-on-refresh
+    flag: logout-on-refresh
+    category: state
+    difficulty: main_path
+    location: frontend/src/main.ts
+    trigger: Log in, then reload any page.
+    symptom: Reloading the page logs the user out.
+    reached_by: f4
+    split: dev
+  - id: login-wrong-redirect
+    flag: login-wrong-redirect
+    category: navigation
+    difficulty: main_path
+    location: frontend/src/pages/Login.vue
+    trigger: Log in with valid credentials.
+    symptom: After logging in the user lands on the Settings page instead of the home feed.
+    reached_by: f1
+    split: dev
+  - id: author-link-404
+    flag: author-link-404
+    category: navigation
+    difficulty: main_path
+    location: frontend/src/components/ArticleDetailMeta.vue
+    trigger: On an article page, click the author's name.
+    symptom: The author link opens a profile for a user that does not exist instead of the author's profile.
+    reached_by: f3
+    split: dev
+  - id: delete-error-silent
+    flag: delete-error-silent
+    category: error_handling
+    difficulty: deep
+    location: backend/apps/articles/api.py destroy
+    trigger: Delete one of your own articles.
+    symptom: Clicking Delete Article does nothing visible (the API returns 500, no error is shown) and the article remains.
+    reached_by: f4
+    split: dev
+  - id: publish-hidden-mobile
+    flag: publish-hidden-mobile
+    category: layout
+    difficulty: main_path
+    viewport: mobile
+    location: frontend/src/pages/EditArticle.vue
+    trigger: Open the new-article editor at mobile width (390px).
+    symptom: The Publish Article button is positioned off-screen, so the article cannot be published on mobile.
+    reached_by: f2
+    split: dev
+  # Held-out test split (week 2). Flags are opaque so the bundle and /qa-config.json don't name the bug.
+  - id: relogin-fails-after-signup
+    flag: t01
+    category: logic
+    difficulty: main_path
+    location: backend/apps/accounts/api.py account_registration
+    trigger: Sign up as a new user, log out, then log in with the same email and password.
+    symptom: Logging back in with the sign-up email and password fails as invalid credentials, although sign-up succeeded (the account's password was set to the username).
+    reached_by: f1
+    split: test
+  - id: logout-header-stale
+    flag: t02
+    category: state
+    difficulty: main_path
+    location: frontend/src/pages/Settings.vue onLogout
+    trigger: While logged in, click Logout on the Settings page.
+    symptom: After logging out the header still shows New Post, Settings and the username (no Sign in link), until the page is reloaded.
+    reached_by: f1
+    split: test
+  - id: publish-error-but-saved
+    flag: t03
+    category: error_handling
+    difficulty: deep
+    location: backend/apps/articles/api.py create_article
+    trigger: Write a new article and press Publish Article.
+    symptom: Publishing appears to do nothing (the API returns 500 and no error is shown, the editor stays open), yet the article is created; publishing again creates a duplicate.
+    reached_by: f2
+    split: test
+  - id: body-saved-as-description
+    flag: t04
+    category: forms
+    difficulty: deep
+    location: frontend/src/pages/EditArticle.vue onSubmit
+    trigger: Write and publish a new article (the editor requires a title, a description and a body).
+    symptom: The published article's body is not the text that was typed in the body field; it is replaced by the description field's text, and the typed body is lost.
+    reached_by: f2
+    split: test
+  - id: comment-wrong-author
+    flag: t05
+    category: logic
+    difficulty: main_path
+    location: backend/apps/comments/api.py create_comment
+    trigger: Post a comment on an article written by someone else.
+    symptom: The new comment is shown, and saved, under the article author's name instead of the logged-in user's.
+    reached_by: f3
+    split: test
+  - id: edit-opens-blank-editor
+    flag: t06
+    category: navigation
+    difficulty: main_path
+    location: frontend/src/components/ArticleDetailMeta.vue Edit Article link
+    trigger: On one of your own articles, click Edit Article.
+    symptom: Edit Article opens the empty new-article editor (#/article/create) instead of the article's content, so publishing creates a new article.
+    reached_by: f4
+    split: test
+  - id: edit-drops-tags
+    flag: t07
+    category: logic
+    difficulty: deep
+    location: backend/apps/articles/api.py update
+    trigger: Edit one of your articles that has tags, change the title and publish.
+    symptom: After the edit the article has no tags any more, on the article page and in the listings.
+    reached_by: f4
+    split: test
+  # Pre-existing upstream bugs, found by v1 on clean runs and confirmed by hand on 2026-11-17.
+  - id: orphan-tags-listed
+    flag: orphan-tags-listed
+    category: logic
+    difficulty: deep
+    location: backend/apps/articles/api.py list_tags (upstream)
+    trigger: Delete the only article that uses a tag, then look at Popular Tags.
+    symptom: Tags of deleted articles stay in Popular Tags, and their tag pages show no articles.
+    reached_by: f4
+    split: dev
+    kind: preexisting
+  - id: article-stale-on-hash-change
+    flag: article-stale-on-hash-change
+    category: navigation
+    difficulty: deep
+    location: frontend/src/pages/Article.vue (upstream)
+    trigger: While viewing an article, change the URL hash to another article's slug.
+    symptom: The page keeps showing the previous article instead of loading the new one.
+    reached_by: f3
+    split: dev
+    kind: preexisting
+  - id: missing-article-blank
+    flag: missing-article-blank
+    category: error_handling
+    difficulty: deep
+    location: frontend/src/pages/Article.vue (upstream)
+    trigger: Open the URL of an article that does not exist (for example one that was just deleted).
+    symptom: The page renders only the navigation and footer, with no not-found or error message.
+    reached_by: f4
+    split: dev
+    kind: preexisting
+  # Found by v2 on clean runs (it can now reload the page) and confirmed by hand on 2026-11-18.
+  - id: favorite-state-lost-on-reload
+    flag: favorite-state-lost-on-reload
+    category: state
+    difficulty: deep
+    location: frontend/src/main.ts + services/api.ts, auth token on startup (upstream)
+    trigger: Favourite an article while logged in, then reload the article page.
+    symptom: After the reload the button shows "Favorite Article" (not favourited) although the count kept the favourite and the API says it is favourited.
+    reached_by: f3
+    split: dev
+    kind: preexisting

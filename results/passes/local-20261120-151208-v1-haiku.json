@@ -1,0 +1,250 @@
+{
+  "id": "local-20261120-151208-v1-haiku",
+  "source": "local",
+  "header": {
+    "agent_name": "v1-haiku",
+    "model": "claude-haiku-5-5",
+    "app": "shop",
+    "split": "dev",
+    "repeats": 1,
+    "created_at": "2026-11-19T15:59:18",
+    "via": "api",
+    "harness_sha": "8b56ad743ba0dbd101a37e767ea9f30d54354543",
+    "flows_sha": "381387e11c48",
+    "manifest_sha": "b4bd0c9f5386",
+    "prompt_sha": "76433436e543",
+    "judge_model": "claude-sonnet-5-5",
+    "judge_prompt_sha": "39e2e078b23a"
+  },
+  "score": {
+    "cases": 12,
+    "detection": {
+      "mean": 0.7,
+      "min": 0.7,
+      "max": 0.7
+    },
+    "fa_per_clean": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "fa_per_bug_case": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "by_category": {
+      "logic": 1.0,
+      "forms": 0.5,
+      "state": 0.5,
+      "navigation": 1.0,
+      "error_handling": 0.0,
+      "layout": 1.0
+    },
+    "by_difficulty": {
+      "main_path": 1.0,
+      "deep": 0.25
+    },
+    "mean_cost_usd": "0.01381758333333333333333333333",
+    "mean_duration_s": 113.45043466666668,
+    "reliability": 1.0,
+    "consistency": null
+  },
+  "cases": [
+    {
+      "bug_id": null,
+      "category": null,
+      "difficulty": null,
+      "viewport": "desktop",
+      "repeat": 0,
+      "verdict": null,
+      "findings": 1,
+      "false_alarms": 0,
+      "cost_usd": "0.011965",
+      "duration_s": 86.424077,
+      "end_reason": "finished",
+      "run_id": "a57d0542-2d7c-4a2a-9a79-f87ba82a4e55",
+      "has_replay": false
+    },
+    {
+      "bug_id": null,
+      "category": null,
+      "difficulty": null,
+      "viewport": "mobile",
+      "repeat": 0,
+      "verdict": null,
+      "findings": 1,
+      "false_alarms": 0,
+      "cost_usd": "0.014387",
+      "duration_s": 99.479816,
+      "end_reason": "finished",
+      "run_id": "43f84fa0-b337-4a3b-b529-a97c67511fe8",
+      "has_replay": false
+    },
+    {
+      "bug_id": "search-case-sensitive",
+      "category": "logic",
+      "difficulty": "main_path",
+      "viewport": "desktop",
+      "repeat": 0,
+      "verdict": "found",
+      "findings": 3,
+      "false_alarms": 0,
+      "cost_usd": "0.015918",
+      "duration_s": 105.38187,
+      "end_reason": "finished",
+      "run_id": "791ae0f9-998d-472c-8b87-df4c192355b4",
+      "has_replay": false
+    },
+    {
+      "bug_id": "cart-remove-wrong-item",
+      "category": "logic",
+      "difficulty": "main_path",
+      "viewport": "desktop",
+      "repeat": 0,
+      "verdict": "found",
+      "findings": 2,
+      "false_alarms": 0,
+      "cost_usd": "0.013317",
+      "duration_s": 90.291801,
+      "end_reason": "finished",
+      "run_id": "5efdfcb9-050b-42bd-a57b-f3701fe251ba",
+      "has_replay": false
+    },
+    {
+      "bug_id": "cart-total-stale-after-remove",
+      "category": "logic",
+      "difficulty": "deep",
+      "viewport": "desktop",
+      "repeat": 0,
+      "verdict": "found",
+      "findings": 2,
+      "false_alarms": 0,
+      "cost_usd": "0.013033",
+      "duration_s": 112.27179,
+      "end_reason": "finished",
+      "run_id": "1279f90d-f38e-47ac-9089-8330aecbc8cd",
+      "has_replay": false
+    },
+    {
+      "bug_id": "checkout-rejects-spaced-card",
+      "category": "forms",
+      "difficulty": "main_path",
+      "viewport": "desktop",
+      "repeat": 0,
+      "verdict": "found",
+      "findings": 2,
+      "false_alarms": 0,
+      "cost_usd": "0.014410",
+      "duration_s": 163.972014,
+      "end_reason": "finished",
+      "run_id": "7b2cb987-c58e-4ba7-b1b1-f38ec7184e9c",
+      "has_replay": false
+    },
+    {
+      "bug_id": "checkout-accepts-past-expiry",
+      "category": "forms",
+      "difficulty": "deep",
+      "viewport": "desktop",
+      "repeat": 0,
+      "verdict": "missed",
+      "findings": 2,
+      "false_alarms": 0,
+      "cost_usd": "0.012316",
+      "duration_s": 128.727011,
+      "end_reason": "finished",
+      "run_id": "22c3aeb7-f751-4023-a7f0-300d8555df2e",
+      "has_replay": false
+    },
+    {
+      "bug_id": "stock-not-decremented",
+      "category": "state",
+      "difficulty": "deep",
+      "viewport": "desktop",
+      "repeat": 0,
+      "verdict": "missed",
+      "findings": 1,
+      "false_alarms": 0,
+      "cost_usd": "0.012642",
+      "duration_s": 121.344254,
+      "end_reason": "finished",
+      "run_id": "2a05fc82-5f96-47e3-afba-08b1b36d65d2",
+      "has_replay": false
+    },
+    {
+      "bug_id": "cart-kept-after-payment",
+      "category": "state",
+      "difficulty": "main_path",
+      "viewport": "desktop",
+      "repeat": 0,
+      "verdict": "found",
+      "findings": 2,
+      "false_alarms": 0,
+      "cost_usd": "0.013421",
+      "duration_s": 98.147185,
+      "end_reason": "finished",
+      "run_id": "02687b0c-378d-4aea-af35-93ef4fbabc14",
+      "has_replay": false
+    },
+    {
+      "bug_id": "cart-link-error",
+      "category": "navigation",
+      "difficulty": "main_path",
+      "viewport": "desktop",
+      "repeat": 0,
+      "verdict": "found",
+      "findings": 1,
+      "false_alarms": 0,
+      "cost_usd": "0.012916",
+      "duration_s": 98.013979,
+      "end_reason": "finished",
+      "run_id": "23c2a6d4-b888-461d-a81c-40893d48c4c5",
+      "has_replay": false
+    },
+    {
+      "bug_id": "register-short-password-500",
+      "category": "error_handling",
+      "difficulty": "deep",
+      "viewport": "desktop",
+      "repeat": 0,
+      "verdict": "missed",
+      "findings": 1,
+      "false_alarms": 0,
+      "cost_usd": "0.011788",
+      "duration_s": 94.698184,
+      "end_reason": "finished",
+      "run_id": "23ecbe14-8c7d-460a-a6e8-bc3fc6aaa300",
+      "has_replay": false
+    },
+    {
+      "bug_id": "cart-remove-hidden-mobile",
+      "category": "layout",
+      "difficulty": "main_path",
+      "viewport": "mobile",
+      "repeat": 0,
+      "verdict": "found",
+      "findings": 3,
+      "false_alarms": 0,
+      "cost_usd": "0.019698",
+      "duration_s": 162.653235,
+      "end_reason": "finished",
+      "run_id": "d1708137-2185-4b6a-8ebe-ef0d838ce276",
+      "has_replay": false
+    }
+  ],
+  "taxonomy": {},
+  "agreement": {
+    "overall": {
+      "agreed": 2,
+      "total": 2
+    },
+    "found": {
+      "agreed": 1,
+      "total": 1
+    },
+    "missed": {
+      "agreed": 1,
+      "total": 1
+    }
+  }
+}

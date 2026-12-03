@@ -1,0 +1,9 @@
+limits:
+  max_steps: 80
+  max_seconds: 900
+  max_cost_usd: 2.00
+flows:
+  f1: Open the Tag list and add a new tag named Teal. Then edit that tag and rename it to Turquoise.
+  f2: Open the Post list, search for Harry, and delete the post that comes up.
+  f3: Open the User list, search for Clarke, then sort the table by first name.
+  f4: Open the User list and filter it so only users whose last name equals Taylor are shown. Then edit that user and change their first name to Sophia.

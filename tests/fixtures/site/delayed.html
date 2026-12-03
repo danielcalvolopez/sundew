@@ -1,0 +1,4 @@
+<!doctype html><title>Delayed</title>
+<button onclick="setTimeout(() => { document.getElementById('out').textContent = 'Rendered later' }, 400)">Load</button>
+<p id="out">Waiting</p>
+<script>addEventListener('hashchange', () => setTimeout(() => { document.getElementById('out').textContent = 'Route ' + location.hash }, 300))</script>

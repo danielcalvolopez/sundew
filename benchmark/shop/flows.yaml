@@ -1,0 +1,9 @@
+limits:
+  max_steps: 80
+  max_seconds: 900
+  max_cost_usd: 2.00
+flows:
+  f1: Register a new account with a unique username and email address, then log in with it, then sign out.
+  f2: Log in as johndoe with password password. Search the product list for "watch" and look at what comes up, then sign out.
+  f3: Log in as johndoe with password password. Add a Bottle and a Shampoo to your shopping cart, remove the Shampoo, then open the cart, then sign out.
+  f4: Log in as johndoe with password password. Add a Mobile Phone to your shopping cart and buy it, paying with the card number 4242 4242 4242 4242, expiry 12/30 and CVV 123, then sign out.
