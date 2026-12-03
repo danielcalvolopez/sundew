@@ -70,3 +70,7 @@ export function tallyBugs(passes: PassExport[]): BugTally[] {
 export function bugCount(pass: PassExport): number {
   return new Set(pass.cases.map((c) => c.bug_id).filter((id) => id !== null)).size;
 }
+
+export function headlineCounts(headline: PassExport[]): { runs: number; bugs: number } {
+  return { runs: headline.reduce((n, p) => n + p.cases.length, 0), bugs: tallyBugs(headline).length };
+}

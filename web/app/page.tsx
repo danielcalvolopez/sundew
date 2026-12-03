@@ -5,7 +5,7 @@ import { DemoReel } from "../components/DemoReel.tsx";
 import { HeadlineTable } from "../components/HeadlineTable.tsx";
 import { PassCases } from "../components/PassCases.tsx";
 import { ReplayList } from "../components/ReplayList.tsx";
-import { groupPasses, tallyBugs } from "../utils/groupPasses.ts";
+import { groupPasses, headlineCounts } from "../utils/groupPasses.ts";
 import { loadPasses, loadReplayOnlyIds, loadRun } from "../utils/loadData.ts";
 import { buildDemoRun, DEMO_SCRIPTS } from "../utils/demoReel.ts";
 
@@ -29,9 +29,8 @@ export default function Home() {
   const { headline, dev, aws, replays, baseline } = groupPasses(loadPasses(), loadReplayOnlyIds());
   const demoRuns = DEMO_SCRIPTS.map((script) => buildDemoRun(loadRun(script.runId), script));
 
-  const runs = headline.reduce((n, p) => n + p.cases.length, 0);
+  const { runs, bugs } = headlineCounts(headline);
   const cost = headline.reduce((s, p) => s + p.cases.reduce((t, c) => t + Number(c.cost_usd), 0), 0);
-  const bugs = tallyBugs(headline).length;
   const judged = headline.flatMap((p) => (p.agreement?.overall ? [p.agreement.overall] : []));
   const agreed = judged.reduce((n, a) => n + a.agreed, 0);
   const labelled = judged.reduce((n, a) => n + a.total, 0);
