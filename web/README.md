@@ -17,8 +17,9 @@ pnpm dev                  # local preview
 ## Data
 
 - **Results** are read from `RESULTS_DIR`, default `../results`.
-- **`SITE_URL`** (for example `https://sundew.example`) makes the link-preview image URL absolute. Set it when
-  building for the host; without it the preview points at `http://localhost:3000`.
+- **`SITE_URL`** (for example `https://sundew.example`) makes the link-preview image URL absolute. On Vercel it
+  defaults to the project's production URL; on other hosts set it when building, or the preview points at
+  `http://localhost:3000`.
 - **Screenshots** for the replays go in `public/shots/`. `sundew bench export --shots` writes them there, as lossless WebP named
   by content, so a frame repeated across steps or runs is stored once.
 

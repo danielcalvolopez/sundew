@@ -34,8 +34,9 @@ compare across versions. Some bugs are held back as a test set and are never loo
   formats that is not on the list of existing bugs. Its scripts are in `benchmark/playwright-mcp/`.
 - **This is a published record, not a live leaderboard.** The planted bugs, their triggers and symptoms are public,
   so future scores on these apps are not held out.
-- **A static site** in [`web/`](web/) shows the benchmark, replays recorded runs on a timeline with a marker at each
-  finding, and holds a case study of what moved the numbers and what didn't. It is built from the results in
+- **A [static site](https://web-zeta-ashy-10.vercel.app)** in [`web/`](web/) shows the benchmark, replays recorded runs
+  on a timeline with a marker at each finding, and holds a
+  [case study](https://web-zeta-ashy-10.vercel.app/case-study) of what moved the numbers and what didn't. It is built from the results in
   `results/` and the replay frames in `web/public/shots/`.
 - **Next: an MCP server** that gives your own Claude Code Sundew's browser and reporting tools, on your own plan. It
   will get two benchmark rows of its own (Haiku, and Sonnet as the product row), kept separate from the API rows

@@ -5,6 +5,12 @@ import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 
+function siteUrl(): string {
+  if (process.env.SITE_URL) return process.env.SITE_URL;
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  return "http://localhost:3000";
+}
+
 const OG_IMAGE = {
   url: "/og.png",
   width: 1200,
@@ -13,7 +19,7 @@ const OG_IMAGE = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(siteUrl()),
   title: "Sundew benchmark",
   description: "How well a QA agent finds planted bugs, measured on apps it was not developed against.",
   icons: { icon: { url: "/icon.png", type: "image/png", sizes: "32x32" } },
